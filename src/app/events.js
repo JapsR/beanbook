@@ -5,7 +5,7 @@ import { $, isTypingField } from "../core/dom.js";
 import { fmtRate } from "../core/format.js";
 import { pips } from "../ui/components.js";
 import { finishField, typeField } from "../ui/field-types.js";
-import { closeSheet, sheetRoot } from "../ui/sheet.js";
+import { dismissSheet, keepEditing, scrimPressed, sheetRoot } from "../ui/sheet.js";
 import { ROASTN } from "../domain/vocabulary.js";
 import { ui } from "../data/state.js";
 import { bindLongPress } from "../ui/long-press.js";
@@ -25,6 +25,9 @@ export function bindEvents() {
      the slider changes the page. Plain scrolling is left alone. */
   document.addEventListener("pointerdown", e => {
     const active = document.activeElement;
+    if (e.target.classList?.contains("scrim")) {
+      scrimPressed(isTypingField(active));   // a tap beside the sheet to hide the keyboard must not close it
+    }
     if (!isTypingField(active)) {
       return;
     }
@@ -111,7 +114,7 @@ export function bindEvents() {
       return;
     }
     if (e.key === "Escape" && sheetRoot.classList.contains("open")) {
-      closeSheet();
+      $(".discard", sheetRoot) ? keepEditing() : dismissSheet();
     }
     if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.form && !e.target.name) {
       e.preventDefault();

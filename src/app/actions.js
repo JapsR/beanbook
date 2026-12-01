@@ -1,7 +1,7 @@
 /**
  * Maps every data-act="<name>" in the markup to its handler. Feature folders own their handlers; navigation lives here.
  */
-import { closeSheet } from "../ui/sheet.js";
+import { discardSheet, dismissSheet, keepEditing, scrimTapped } from "../ui/sheet.js";
 import { ui } from "../data/state.js";
 import { backupActions } from "../features/backup/backup-actions.js";
 import { badgeActions } from "../features/badges/badge-actions.js";
@@ -15,7 +15,7 @@ import { go } from "./router.js";
 
 export const actions = {
   ...coffeeActions, ...brewActions, ...photoActions, ...badgeActions, ...backupActions, ...itemMenuActions,
-  tab: id => go(id), open: id => go(id), "close-sheet": () => closeSheet(),
+  tab: id => go(id), open: id => go(id), "close-sheet": () => dismissSheet(), scrim: () => scrimTapped(), "discard-keep": () => keepEditing(), "discard-yes": () => discardSheet(),
   fab: () => {
     const d = fab.dataset.do;
     actions[d] && actions[d](fab.dataset.id);

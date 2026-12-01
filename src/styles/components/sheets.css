@@ -107,3 +107,43 @@
 .sheet-foot .btn {
   flex: 1;
 }
+
+/* "Discard this preparation?" — asked over an open form before throwing away unsaved changes */
+.discard {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(8,12,22,.45);
+  animation: fade .15s;
+}
+
+.discard-box {
+  width: min(360px, 100%);
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.discard-box h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+
+.discard-box p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.discard-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.discard-btns .btn {
+  flex: 1;
+}

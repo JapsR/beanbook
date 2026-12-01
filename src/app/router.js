@@ -1,7 +1,7 @@
 /**
  * Hash-based routing: #coffees, #journal, #badges, #data, #coffee-<id>, #brew-<id>.
  */
-import { closeSheet } from "../ui/sheet.js";
+import { closeSheet, dismissSheet, sheetChanged } from "../ui/sheet.js";
 import { render } from "./render.js";
 
 let cur = "coffees";
@@ -34,10 +34,17 @@ export const setCurrentRoute = h => {
 };
 
 export const onHashChange = () => {
-  const h = location.hash.slice(1);
-  if (h && h !== cur) {
-    cur = h;
-    closeSheet();
-    render(true);
+  const h = location.hash.slice(1) || "coffees";   // the first history entry has no hash: the coffee list
+  if (h === cur) {
+    return;
   }
+  if (sheetChanged()) {
+    // back gesture with an unsaved form open: stay put and ask; go on only if the user discards it
+    history.replaceState(null, "", "#" + cur);
+    dismissSheet(() => go(h));
+    return;
+  }
+  cur = h;
+  closeSheet();
+  render(true);
 };

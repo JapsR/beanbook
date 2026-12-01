@@ -9,7 +9,7 @@ import { num, str } from "../../core/validate.js";
 import { pips } from "../../ui/components.js";
 import { fieldType } from "../../ui/field-types.js";
 import { icon } from "../../ui/icons.js";
-import { closeSheet, openSheet, sheetHeader } from "../../ui/sheet.js";
+import { closeSheet, guardSheet, openSheet, sheetHeader } from "../../ui/sheet.js";
 import { toast } from "../../ui/toast.js";
 import { ADV, MCOLORS, METHODS, allMethods, customs, methodById, normMethod } from "../../domain/brew-methods.js";
 import { NOTES_MAX, brewPhotoIds, normBrew } from "../../domain/records.js";
@@ -78,6 +78,7 @@ export function brewForm(coffeeId, b, copy) {
   <div class="f"><label for="b-date">When</label><input id="b-date" name="date" type="datetime-local" value="${esc(v.date)}"></div>
   </div><div class="sheet-foot"><button class="btn primary" type="submit">${editing ? "Save changes" : "Save preparation"}</button></div></form>`);
   updRatio();
+  guardSheet($("#brew-form"), "preparation");
 }
 
 /* The standard tasting notes, then every custom one used in earlier preparations (A–Z), then this cup's. */

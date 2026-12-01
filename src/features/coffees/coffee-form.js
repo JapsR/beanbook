@@ -7,7 +7,7 @@ import { newId } from "../../core/ids.js";
 import { str } from "../../core/validate.js";
 import { seg } from "../../ui/components.js";
 import { fieldType } from "../../ui/field-types.js";
-import { closeSheet, openSheet, sheetHeader } from "../../ui/sheet.js";
+import { closeSheet, guardSheet, openSheet, sheetHeader } from "../../ui/sheet.js";
 import { toast } from "../../ui/toast.js";
 import { NOTES_MAX, moreOn, normCoffee } from "../../domain/records.js";
 import { ORIGINS, PROCESSES, ROASTN, ROASTV } from "../../domain/vocabulary.js";
@@ -52,6 +52,7 @@ export function coffeeForm(c) {
     <div class="f"><label for="c-price">Price (€)</label><input id="c-price" name="price" type="text" ${fieldType("decimal")} value="${c.price ?? ""}"></div></div>
   <div class="f"><label for="c-notes">Notes</label><textarea id="c-notes" name="notes" rows="5" maxlength="${NOTES_MAX}" placeholder="What the bag says, where you bought it…">${esc(c.notes)}</textarea><p class="hint">Markdown works: **bold**, *italic*, - lists, [links](https://…)</p></div>
   </div><div class="sheet-foot"><button class="btn primary" type="submit">${c.id ? "Save changes" : "Add coffee"}</button></div></form>`);
+  guardSheet($("#coffee-form"), "coffee");
   if (!c.id) {
     setTimeout(() => $("#c-name") && $("#c-name").focus(), 260);
   }
