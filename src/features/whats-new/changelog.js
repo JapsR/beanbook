@@ -1,0 +1,45 @@
+/**
+ * What changed in each version, newest first. The first entry is the current version.
+ * Add an entry here with every release that users will notice; it is shown once after updating.
+ */
+export const CHANGELOG = [
+  {
+    v: "1.4", date: "2026-12-13", items: [
+      "**Hario Switch** is now a built-in method. Under *Show advanced options* you can note how much water goes in as pour-over (valve open) and how much as infusion (valve closed), how long the infusion lasts, and which comes first.",
+      "Made your own Switch method before? Its preparations have moved to the new built-in one, pouring stages included.",
+      "This *What's new* window, shown once after each update. Open it again at the bottom of the Data page."
+    ]
+  },
+  {
+    v: "1.3", date: "2026-12-01", items: [
+      "Closing a preparation or coffee you changed now asks before throwing your changes away."
+    ]
+  },
+  {
+    v: "1.2", date: "2026-11-24", items: [
+      "Badges follow your edits and deletes, so they can also be lost again.",
+      "Long coffee notes fold away.",
+      "The timer's **Pour** button replaces the template pouring stages with the pours you actually made."
+    ]
+  },
+  {
+    v: "1.1", date: "2026-11-22", items: [
+      "A brew timer on the preparation form, for methods where one makes sense.",
+      "Your own tasting notes, several photos per preparation, and a long-press menu on coffees and preparations."
+    ]
+  }
+];
+
+export const APP_VERSION = CHANGELOG[0].v;
+
+/* Compares "1.10" and "1.9" as version numbers: negative, zero or positive. */
+export function cmpVersion(a, b) {
+  const x = String(a || "0").split(".").map(Number), y = String(b || "0").split(".").map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) {
+      return d;
+    }
+  }
+  return 0;
+}

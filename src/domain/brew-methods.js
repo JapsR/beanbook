@@ -26,6 +26,9 @@ export const METHODS = [
     id: "chemex", name: "Chemex", ab: "CX", c: "#0FA3B1", dose: 30, water: 500, temp: 94, time: "4:15", pour: true
   },
   {
+    id: "switch", name: "Hario Switch", ab: "SW", c: "#8D5A3B", dose: 15, water: 240, temp: 94, time: "3:00", pour: true
+  },
+  {
     id: "batch", name: "Filter machine", ab: "FM", c: "#5B6B8C", dose: 60, water: 1000, temp: null, time: "", timer: false
   },
   {
@@ -51,6 +54,9 @@ const abbr = n => {
   return ((w.length > 1 ? w.map(x => x[0]).join("") : (w[0] || "?")).slice(0, 3)).toUpperCase();
 };
 
+/* A custom method the user made for the Hario Switch before it was built in (folded into "switch" on load). */
+export const isSwitchName = n => /^(hario\s*)?switch$/i.test(String(n || "").trim());
+
 export function normMethod(o) {
   o = o || {};
   const name = str(o.name, 30);
@@ -64,6 +70,8 @@ export const ADV = {
   espresso: [{ k: "preinf", l: "Pre-infusion (s)", t: "num", max: 120 }, { k: "bar", l: "Pressure (bar)", t: "num", max: 20 }],
   aeropress: [{ k: "pos", l: "Position", t: "seg", o: ["Standard", "Inverted"] }, { k: "steep", l: "Steep before pressing", t: "dur", ph: "1:30" }],
   coldbrew: [{ k: "hours", l: "Steep time (hours)", t: "num", max: 200 }, { k: "where", l: "Steeped in", t: "seg", o: ["Fridge", "Room temp"] }],
+  switch: [{ k: "pourMl", l: "Pour-over, valve open (ml)", t: "num", max: 5000 }, { k: "infMl", l: "Infusion, valve closed (ml)", t: "num", max: 5000 },
+    { k: "infTime", l: "Infusion time", t: "dur", ph: "2:00" }, { k: "order", l: "Which comes first", t: "seg", o: ["Infusion", "Pour-over"] }],
   moka: [{ k: "start", l: "Water in the base", t: "seg", o: ["Cold", "Pre-heated"] }]
 };
 

@@ -8,6 +8,7 @@ import { methodById } from "../../domain/brew-methods.js";
 import { rated } from "../../domain/records.js";
 import { brews, brewsOf, coffees, state } from "../../data/state.js";
 import { Store } from "../../data/storage.js";
+import { APP_VERSION } from "../whats-new/changelog.js";
 
 export function dataPage() {
   const bs = brews(), fav = {};
@@ -29,5 +30,6 @@ export function dataPage() {
     <label class="btn file-btn">${icon("up", 20)}Import<input id="import-file" type="file" accept=".json,application/json" aria-label="Import a Beanbook export file"></label></div>
     <div class="status"><span class="dot ${st[0]}"></span><span>${st[1]}</span></div></div>
   <div class="panel"><h3>Privacy</h3><p>Nothing here is shared with other people or used for statistics. There are no accounts to follow and no public feed.</p></div>
-  <button class="btn ghost danger block" type="button" data-act="ask-wipe">${icon("trash", 20)}Delete all my data</button></div>`;
+  <button class="btn ghost danger block" type="button" data-act="ask-wipe">${icon("trash", 20)}Delete all my data</button>
+  <p class="app-version">Beanbook ${esc(APP_VERSION)} · <button class="link" type="button" data-act="whats-new">What's new</button></p></div>`;
 }

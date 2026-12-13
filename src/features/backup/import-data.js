@@ -11,7 +11,7 @@ import { customs, normMethod } from "../../domain/brew-methods.js";
 import { normBrew, normCoffee, okPhoto } from "../../domain/records.js";
 import { SCHEMA, upgrade } from "../../domain/schema.js";
 import { dropDemo } from "../../data/demo-data.js";
-import { wipe } from "../../data/mutations.js";
+import { foldSwitchMethods, wipe } from "../../data/mutations.js";
 import { coffees, state } from "../../data/state.js";
 import { Store, saveMeta } from "../../data/storage.js";
 import { BADGES } from "../badges/badge-definitions.js";
@@ -84,6 +84,7 @@ export function runImport(replace) {
     state.brews[b.id] = b;
     Store.put("b_" + b.id, b);
   });
+  foldSwitchMethods();
   Object.entries(p.badges).forEach(([id, x]) => {
     if (!BADGES.some(b => b.id === id) && !state.meta.badges[id] && /^[a-z0-9]{2,30}$/.test(id) && x && Number(x.level) > 0) {
       state.meta.badges[id] = { level: Number(x.level) | 0, at: okDate(x.at) };

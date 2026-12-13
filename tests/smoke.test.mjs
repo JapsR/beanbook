@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -16,9 +16,10 @@ const server = createServer((req, res) => res.writeHead(200, { "Content-Type": "
 await new Promise(r => server.listen(0, r));
 const url = `http://localhost:${server.address().port}/`;
 
-test("add a coffee and a preparation, export, reload and import", async t => {
-  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
-  t.after(async () => { await browser.close(); server.close(); });
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+test.after(async () => { await browser.close(); server.close(); });
+
+test("add a coffee and a preparation, export, reload and import", async () => {
   const page = await (await browser.newContext({ acceptDownloads: true, reducedMotion: "reduce" })).newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -76,6 +77,70 @@ test("add a coffee and a preparation, export, reload and import", async t => {
   await page.setInputFiles("#import-file", file);
   await page.click("[data-act=import-merge]");
   await page.waitForSelector(".card:has-text('Test Bean')");
+
+  assert.deepEqual(errors, []);
+});
+
+test("Hario Switch: pour-over and infusion split, old custom Switch folded in, What's new after an update", async () => {
+  const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.goto(url);
+  await page.waitForSelector(".card");
+  assert.equal(await page.locator(".news").count(), 0, "no What's new for a new user");
+
+  // an export from before the Switch was built in, with a custom "Hario Switch" method
+  const old = {
+    format: "beanbook", version: 1, methods: [{ id: "xswitch0001", name: "Hario Switch", c: "#C2187A", pour: true }],
+    coffees: [{ id: "c1", name: "Switch Bean", roaster: "R", form: "beans" }],
+    brews: [{ id: "b1", coffeeId: "c1", method: "xswitch0001", date: "2026-12-01T08:00", dose: 15, water: 240, stages: [{ t: "0:00", g: 50, note: "bloom" }] }]
+  };
+  const file = join(tmpdir(), "beanbook-old-switch.json");
+  await writeFile(file, JSON.stringify(old));
+  await page.click("[data-act=tab][data-id=data]");
+  await page.setInputFiles("#import-file", file);
+  await page.click("[data-act=import-merge]");
+  await page.click(".card:has-text('Switch Bean')");
+  await page.click(".preps .card");
+  assert.match(await page.textContent(".card .t"), /^Hario Switch$/);
+  assert.match(await page.textContent("main, body"), /bloom/);
+
+  // a new Switch preparation with the split
+  await page.click("[data-act=open]");
+  await page.click("#fab");
+  await page.click("label:has(#m-switch)");
+  assert.equal(await page.locator("#method-opts .opt:has-text('Switch')").count(), 1, "one Switch method");
+  if (!(await page.isChecked("#adv-toggle"))) await page.click("label:has(#adv-toggle)");
+  await page.fill("#ex-pourMl", "100");
+  await page.fill("#ex-infMl", "140");
+  await page.fill("#ex-infTime", "2:30");
+  await page.click("label:has(#ex-order-1)");
+  await page.click("#brew-form button[type=submit]");
+  if (await page.$(".sheet .won")) await page.click(".sheet [data-act=close-sheet]");
+  await page.click(".preps .card >> nth=0");
+  const detail = await page.textContent("body");
+  for (const s of ["Pour-over, valve open (ml)100", "Infusion, valve closed (ml)140", "Infusion time2:30", "Which comes firstInfusion"]) {
+    assert.ok(detail.includes(s), s);
+  }
+
+  // an older version was seen last: What's new lists what came after it, once
+  await page.evaluate(() => new Promise(res => {
+    const r = indexedDB.open("beanbook", 1);
+    r.onsuccess = () => {
+      const st = r.result.transaction("kv", "readwrite").objectStore("kv"), g = st.get("meta");
+      g.onsuccess = () => { st.put({ ...g.result, seenVersion: "1.2" }, "meta").onsuccess = res; };
+    };
+  }));
+  await page.reload();
+  await page.waitForSelector(".news");
+  const news = await page.textContent(".news");
+  assert.match(news, /Version 1\.4/);
+  assert.match(news, /Version 1\.3/);
+  assert.doesNotMatch(news, /Version 1\.2/);
+  await page.click(".sheet [data-act=close-sheet]");
+  await page.reload();
+  await page.waitForSelector(".card");
+  assert.equal(await page.locator(".news").count(), 0, "shown only once");
 
   assert.deepEqual(errors, []);
 });

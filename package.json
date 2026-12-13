@@ -1,6 +1,6 @@
 {
   "name": "beanbook",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Track the coffees you buy, how you brew them, and rate every cup.",
   "type": "module",

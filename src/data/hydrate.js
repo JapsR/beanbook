@@ -5,6 +5,7 @@ import { normMethod } from "../domain/brew-methods.js";
 import { normBrew, normCoffee, okPhoto } from "../domain/records.js";
 import { SCHEMA, keepExtra, upgrade } from "../domain/schema.js";
 import { brews, coffees, state } from "./state.js";
+import { foldSwitchMethods } from "./mutations.js";
 import { Store, saveMeta } from "./storage.js";
 
 export function hydrate(docs) {
@@ -37,4 +38,5 @@ export function hydrate(docs) {
     brews().forEach(b => Store.put("b_" + b.id, b));
     saveMeta();
   } /* stored data was upgraded: write it back once */
+  foldSwitchMethods();
 }

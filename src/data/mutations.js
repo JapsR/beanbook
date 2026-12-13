@@ -2,9 +2,10 @@
  * Deleting and duplicating records (and their photos) in state and storage.
  */
 import { newId } from "../core/ids.js";
+import { isSwitchName } from "../domain/brew-methods.js";
 import { brewPhotoIds, normCoffee } from "../domain/records.js";
 import { brewsOf, state } from "./state.js";
-import { Store, addPhoto, delPhoto } from "./storage.js";
+import { Store, addPhoto, delPhoto, saveMeta } from "./storage.js";
 
 export function delBrew(id) {
   const b = state.brews[id];
@@ -47,4 +48,24 @@ export function wipe() {
   state.coffees = {};
   state.brews = {};
   state.demo = false;
+}
+
+/* Custom "Switch" / "Hario Switch" methods made before the Hario Switch was built in: their preparations move to the
+   built-in method (keeping stages and everything else) and the custom method is removed, so there is one Switch. */
+export function foldSwitchMethods() {
+  const old = (state.meta.methods || []).filter(m => isSwitchName(m.name));
+  if (!old.length) {
+    return;
+  }
+  const ids = new Set(old.map(m => m.id));
+  Object.values(state.brews).forEach(b => {
+    if (ids.has(b.method)) {
+      b.method = "switch";
+      if (!b.demo) {
+        Store.put("b_" + b.id, b);
+      }
+    }
+  });
+  state.meta.methods = state.meta.methods.filter(m => !ids.has(m.id));
+  saveMeta();
 }

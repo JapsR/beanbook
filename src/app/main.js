@@ -6,6 +6,7 @@ import { hydrate } from "../data/hydrate.js";
 import { coffees, state } from "../data/state.js";
 import { Store } from "../data/storage.js";
 import { checkBadges } from "../features/badges/badge-progress.js";
+import { newsOnStart } from "../features/whats-new/whats-new.js";
 import { bindEvents } from "./events.js";
 import { render, view } from "./render.js";
 import { setCurrentRoute } from "./router.js";
@@ -28,6 +29,7 @@ export async function boot() {
   state.ready = true;
   checkBadges(true);
   render(true);
+  newsOnStart();
 }
 
 bindEvents();

@@ -11,7 +11,7 @@ import { fieldType } from "../../ui/field-types.js";
 import { icon } from "../../ui/icons.js";
 import { closeSheet, guardSheet, openSheet, sheetHeader } from "../../ui/sheet.js";
 import { toast } from "../../ui/toast.js";
-import { ADV, MCOLORS, METHODS, allMethods, customs, methodById, normMethod } from "../../domain/brew-methods.js";
+import { ADV, MCOLORS, allMethods, customs, isSwitchName, methodById, normMethod } from "../../domain/brew-methods.js";
 import { NOTES_MAX, brewPhotoIds, normBrew } from "../../domain/records.js";
 import { FLAVORS } from "../../domain/vocabulary.js";
 import { brewsOf, state } from "../../data/state.js";
@@ -35,7 +35,7 @@ export function brewForm(coffeeId, b, copy) {
     v = { ...b };
   } else {
     const src = b || last;
-    const m = src ? methodById(src.method) : METHODS[c.form === "ground" ? 6 : 1];
+    const m = src ? methodById(src.method) : methodById(c.form === "ground" ? "batch" : "v60");
     v = src ? {
       method: src.method, dose: src.dose, water: src.water, temp: src.temp, time: src.time, grind: src.grind, flavors: [], stages: (src.stages || []).map(x => ({ ...x })), extra: { ...(src.extra || {}) }
     } : {
@@ -51,7 +51,7 @@ export function brewForm(coffeeId, b, copy) {
   openSheet(`${sheetHeader(editing ? "Edit preparation" : "New preparation")}<form id="brew-form" data-id="${editing ? b.id : ""}" data-coffee="${coffeeId}" novalidate><div class="sheet-body">
   <p class="hint"><b style="color:var(--ink)">${esc(c.name)}</b>${!editing && (b || last) ? " · recipe copied from your last cup" : ""}</p>
   <div class="f"><span class="lbl">Method</span><div class="opts" id="method-opts">${allMethods().map(m => methodOpt(m, v.method === m.id)).join("")}<button class="opt-add" type="button" data-act="new-method" id="new-method-btn">+ Custom</button></div>
-    <div class="adv-body" id="new-method-row" style="padding:0" hidden><div class="add-row"><input id="new-method-name" type="text" maxlength="30" placeholder="e.g. Hario Switch" aria-label="Name of your brew method" autocomplete="off"><button class="btn small primary" type="button" data-act="add-method">Add</button></div>
+    <div class="adv-body" id="new-method-row" style="padding:0" hidden><div class="add-row"><input id="new-method-name" type="text" maxlength="30" placeholder="e.g. Kalita Wave" aria-label="Name of your brew method" autocomplete="off"><button class="btn small primary" type="button" data-act="add-method">Add</button></div>
     <div class="opts"><label class="opt"><input type="checkbox" id="new-method-pour"><span>This method has pouring stages</span></label><label class="opt"><input type="checkbox" id="new-method-timer" checked><span>Uses the brew timer</span></label></div></div></div>
   <div class="grid3"><div class="f"><label for="b-dose">Coffee (g)</label><input id="b-dose" name="dose" type="text" ${fieldType("decimal")} value="${v.dose ?? ""}"></div>
     <div class="f"><label for="b-water" id="b-water-lbl">${methodById(v.method).out || "Water"} (g)</label><input id="b-water" name="water" type="text" ${fieldType("decimal")} value="${v.water ?? ""}"></div>
@@ -136,7 +136,7 @@ export function addMethod() {
     inp.focus();
     return;
   }
-  let m = allMethods().find(x => x.name.toLowerCase() === name.toLowerCase());
+  let m = isSwitchName(name) ? methodById("switch") : allMethods().find(x => x.name.toLowerCase() === name.toLowerCase());
   if (!m) {
     m = normMethod({ name, c: MCOLORS[customs().length % MCOLORS.length], pour: $("#new-method-pour").checked, timer: $("#new-method-timer").checked });
     state.meta.methods = [...customs(), m];
