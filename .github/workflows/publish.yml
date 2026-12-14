@@ -1,6 +1,8 @@
 # On every push to main:
-#   1. builds the app (src/ + public/ → dist/) and publishes it with GitHub Pages;
-#   2. runs the smoke test and re-renders the README header image, committing it when it changed.
+#   1. builds the app (src/ + public/ → dist/);
+#   2. runs the tests, including the backwards-compatibility test against every earlier release;
+#   3. only when the tests pass: publishes it with GitHub Pages (a release) and re-renders the README
+#      header image, committing it when it changed.
 # The coffee catalog scraper is switched off. It only runs when this workflow is started by hand
 # with "Update the coffee catalog" ticked.
 name: Publish Beanbook
@@ -54,7 +56,7 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
+    needs: [build, readme-image]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -62,10 +64,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        # deploy-pages@v5 bundles a library that loads Node's deprecated built-in `punycode`, which prints a
+        # DEP0040 warning on every run. Hide only that warning; drop this once a newer deploy-pages fixes it.
+        env:
+          NODE_OPTIONS: --disable-warning=DEP0040
 
   readme-image:
     name: Test and update README image
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -77,7 +82,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: node scripts/readme-header.mjs
+        if: github.event_name == 'push'
       - name: Commit the image if it changed
+        if: github.event_name == 'push'
         run: |
           git config user.name "beanbook-bot"
           git config user.email "beanbook-bot@users.noreply.github.com"

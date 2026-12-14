@@ -50,7 +50,7 @@ npm run dev           # http://localhost:5173, serves the source as ES modules, 
 npm run build         # writes dist/: one self-contained index.html plus the files in public/
 npm run preview       # build, then serve dist/
 npm install && npx playwright install chromium   # once, for the two commands below
-npm test              # build, then run the browser smoke test
+npm test              # build, then run the browser tests (smoke test and backwards compatibility)
 npm run readme-image  # re-render docs/images/header.png
 ```
 
@@ -65,7 +65,7 @@ src/                  application source (see docs/ARCHITECTURE.md)
   styles/             CSS, in the order listed in styles/main.css
 public/               copied into the build as is: service worker, web app manifest, icons
 scripts/              build, dev server, README image renderer
-tests/                end-to-end smoke test
+tests/                browser tests; tests/compat/ holds a data snapshot of every release
 tools/catalog-scraper/  coffee catalog scraper (switched off, see below)
 docs/                 architecture notes and the README image
 ```
@@ -73,13 +73,22 @@ docs/                 architecture notes and the README image
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before adding features. It explains the layers,
 how a click is handled, and the rules for changing the data format.
 
-## Publishing
+## Releasing
 
-Every push to `main` runs [`.github/workflows/publish.yml`](.github/workflows/publish.yml). It:
+Every push to `main` is a release: [`.github/workflows/publish.yml`](.github/workflows/publish.yml)
+builds `dist/`, runs the tests, and only when they pass publishes it with GitHub Pages and re-renders the
+header image at the top of this README.
 
-1. builds `dist/` and publishes it with GitHub Pages;
-2. runs the smoke test, re-renders the header image at the top of this README from the new build,
-   and commits it if the app looks different.
+**Data entered with any earlier release must always load in a newer one.** `tests/compat.test.mjs` opens the
+stored data and the export file of every earlier release (`tests/compat/release-*.json`) and fails when a
+coffee, preparation, photo, custom method or any field of them is lost or changed. Before every release:
+
+1. Add an entry at the top of `src/features/whats-new/changelog.js` (this sets the version number).
+2. If the release adds fields or methods, add them to `tests/compat/seed.json`.
+3. If it changes existing data on purpose, raise `SCHEMA` with a migration (see
+   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) and list the change in `tests/compat/known-changes.mjs`.
+4. `npm test`, then `node scripts/compat-snapshot.mjs` to save this release's snapshot, and commit it.
+   Never edit an existing `release-*.json`.
 
 One-time setup for a new copy of the repository: **Settings → Pages → Source: GitHub Actions**.
 

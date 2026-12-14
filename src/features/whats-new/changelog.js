@@ -4,6 +4,12 @@
  */
 export const CHANGELOG = [
   {
+    v: "1.5", date: "2026-12-14", items: [
+      "Put the advanced options in your own order: hold a section, an option or a pouring stage (or drag its ⠿ grip) and move it. The list moves along as you drag. Your order is kept for that method, for the next preparation.",
+      "For the **Hario Switch**, the order of *Pour-over* and *Infusion* now says which comes first."
+    ]
+  },
+  {
     v: "1.4", date: "2026-12-13", items: [
       "**Hario Switch** is now a built-in method. Under *Show advanced options* you can note how much water goes in as pour-over (valve open) and how much as infusion (valve closed), how long the infusion lasts, and which comes first.",
       "Made your own Switch method before? Its preparations have moved to the new built-in one, pouring stages included.",

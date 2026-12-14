@@ -114,12 +114,32 @@ test("Hario Switch: pour-over and infusion split, old custom Switch folded in, W
   await page.fill("#ex-pourMl", "100");
   await page.fill("#ex-infMl", "140");
   await page.fill("#ex-infTime", "2:30");
-  await page.click("label:has(#ex-order-1)");
+  // put Pour-over first by dragging its grip above Infusion (mouse: the grip drags at once); the list reorders live
+  const keys = () => page.$$eval("#adv-items .sortable[data-key]", l => l.map(e => e.dataset.key));
+  assert.deepEqual(await keys(), ["stages", "options", "step-Infusion", "step-Pour-over"]);
+  const g = await page.locator("[data-key='step-Pour-over'] .opt-head .grip").boundingBox();
+  const top = await page.locator("[data-key='step-Infusion']").boundingBox();
+  await page.mouse.move(g.x + 9, g.y + 20);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(g.x + 9, g.y + 20 + (top.y + 5 - g.y - 20) * i / 10);
+  assert.deepEqual(await keys(), ["stages", "options", "step-Pour-over", "step-Infusion"], "the list reorders while dragging");
+  // the section header still opens and closes after a drag
+  await page.mouse.up();
+  await page.click("[data-key=stages] > summary");
+  assert.equal(await page.$eval("[data-key=stages]", d => d.open), false, "sections can be collapsed");
   await page.click("#brew-form button[type=submit]");
   if (await page.$(".sheet .won")) await page.click(".sheet [data-act=close-sheet]");
   await page.click(".preps .card >> nth=0");
   const detail = await page.textContent("body");
-  for (const s of ["Pour-over, valve open (ml)100", "Infusion, valve closed (ml)140", "Infusion time2:30", "Which comes firstInfusion"]) {
+  // the next Switch preparation keeps the order and the collapsed section
+  await page.goBack();
+  await page.click("#fab");
+  assert.deepEqual(await keys(), ["stages", "options", "step-Pour-over", "step-Infusion"], "order remembered");
+  assert.equal(await page.$eval("[data-key=stages]", d => d.open), false, "collapsed section remembered");
+  assert.equal(await page.$eval("[data-key=options]", d => d.open), true);
+  await page.click(".sheet [data-act=close-sheet]");
+  await page.click(".preps .card >> nth=0");
+  for (const s of ["Pour-over, valve open (ml)100", "Infusion, valve closed (ml)140", "Infusion time2:30", "Which comes firstPour-over"]) {
     assert.ok(detail.includes(s), s);
   }
 

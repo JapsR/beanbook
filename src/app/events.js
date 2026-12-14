@@ -8,6 +8,8 @@ import { finishField, typeField } from "../ui/field-types.js";
 import { dismissSheet, keepEditing, scrimPressed, sheetRoot } from "../ui/sheet.js";
 import { ROASTN } from "../domain/vocabulary.js";
 import { ui } from "../data/state.js";
+import { bindDragSort } from "../ui/drag-sort.js";
+import { bindAdvSections } from "../features/brews/brew-advanced-fields.js";
 import { bindLongPress } from "../ui/long-press.js";
 import { readImport } from "../features/backup/import-data.js";
 import { addFlavor, addMethod, methodChanged, saveBrew, updRatio } from "../features/brews/brew-form.js";
@@ -132,6 +134,8 @@ export function bindEvents() {
   });
   document.addEventListener("visibilitychange", timerVisible);
   bindLongPress(ITEM_MENU_TARGETS, openItemMenu);
+  bindDragSort();
+  bindAdvSections();
   document.addEventListener("toggle", e => {   // "toggle" does not bubble: listen while capturing
     const id = e.target.dataset?.notes;
     if (id) {

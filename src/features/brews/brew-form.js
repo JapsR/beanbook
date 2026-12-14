@@ -17,7 +17,7 @@ import { FLAVORS } from "../../domain/vocabulary.js";
 import { brewsOf, state } from "../../data/state.js";
 import { Store, saveMeta } from "../../data/storage.js";
 import { checkBadges } from "../badges/badge-progress.js";
-import { extrasBox, stageRow } from "./brew-advanced-fields.js";
+import { advBox, advMethodChanged, readAdvanced } from "./brew-advanced-fields.js";
 import { pauseTimer, resetTimer, timerBox, timerMethodChanged } from "./brew-timer.js";
 import { applyPhoto, photoField, setFormPhotos } from "../photos/photo-field.js";
 import { render } from "../../app/render.js";
@@ -63,12 +63,7 @@ export function brewForm(coffeeId, b, copy) {
     const m = methodById(v.method), has = m.pour || ADV[m.id], on = (m.pour && (v.stages || []).length) || Object.keys(v.extra || {}).length;
     return `<label class="tick" id="adv-tick" ${has ? "" : "hidden"}><input type="checkbox" id="adv-toggle" ${on ? "checked" : ""}><span>Show advanced options</span></label><div id="adv-wrap" ${has && on ? "" : "hidden"}>`;
   })()}
-  <details class="adv" id="stages" open ${methodById(v.method).pour ? "" : "hidden"}><summary>Advanced: pouring stages</summary><div class="adv-body">
-    <div class="stage hd"><span>Start</span><span>Pour to</span><span>Note</span><span></span></div>
-    <div class="adv-body" id="stage-list" style="padding:0">${(v.stages || []).map(stageRow).join("")}</div>
-    <div class="row-btns"><button class="btn small" type="button" data-act="stage-add">${icon("plus", 18)}Add stage</button><button class="btn small ghost" type="button" data-act="stage-preset">Bloom + 2 pours</button></div>
-    <p class="hint">Start time of each pour and the total grams on the scale when it ends.</p></div></details>
-  <div id="extras-box">${extrasBox(v.method, v.extra || {})}</div></div>
+  <div id="adv-box">${advBox(v.method, v.stages || [], v.extra || {})}</div></div>
   <div class="rate"><div class="rate-top"><div><div class="lbl" style="font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Rating</div><output id="rate-out" for="b-rating" class="num">${r ? fmtRate(r) : "–"}</output></div><span id="rate-pips">${pips(r || null)}</span></div>
     <input id="b-rating" name="rating" type="range" min="0" max="5" step="0.25" value="${r}" style="--p:${r * 20}%" aria-label="Rating from 0 to 5 in quarter steps"><p class="hint">Slide to rate in quarter steps. Leave at zero to rate later.</p></div>
   <div class="f"><span class="lbl">Tasting notes</span><div class="opts" id="flavor-opts">${flavorChoices(v.flavors).map(f => flavorOpt(f, v.flavors.includes(f))).join("")}<button class="opt-add" type="button" data-act="new-flavor" id="new-flavor-btn">+ Custom</button></div>
@@ -118,8 +113,7 @@ const methodOpt = (m, on) => `<label class="opt" style="--mc:${m.c}"><input type
 export function methodChanged(id) {
   const m = methodById(id);
   $("#b-water-lbl").textContent = (m.out || "Water") + " (g)";
-  $("#stages").hidden = !m.pour;
-  $("#extras-box").innerHTML = extrasBox(id, {});
+  advMethodChanged(id);
   const has = !!(m.pour || ADV[m.id]);
   $("#adv-tick").hidden = !has;
   $("#adv-wrap").hidden = !has || !$("#adv-toggle").checked;
@@ -169,14 +163,16 @@ export function saveBrew(f) {
   if (!state.coffees[cid]) {
     return;
   }
+  const adv = readAdvanced(fd, fd.get("method"));
   const b = normBrew({
     ...(old || {}), id: old ? old.id : newId(), coffeeId: cid, method: fd.get("method"), date: fd.get("date"), dose: fd.get("dose"), water: fd.get("water"), temp: fd.get("temp"),
     time: fd.get("time"), grind: fd.get("grind"), stages: methodById(fd.get("method")).pour ? fd.getAll("st-t").map((t, i) => ({ t, g: fd.getAll("st-g")[i], note: fd.getAll("st-n")[i] })) : [],
-    extra: Object.fromEntries((ADV[methodById(fd.get("method")).id] || []).map(d => [d.k, fd.get("ex-" + d.k)])), rating: Number(fd.get("rating")) || null, flavors: fd.getAll("flavors"), notes: fd.get("notes")
+    extra: adv.extra, rating: Number(fd.get("rating")) || null, flavors: fd.getAll("flavors"), notes: fd.get("notes")
   });
   applyPhoto(old, b);
   state.brews[b.id] = b;
   Store.put("b_" + b.id, b);
+  rememberAdvOrder(b.method, adv.order);
   closeSheet();
   if (old) {
     render();
@@ -185,4 +181,14 @@ export function saveBrew(f) {
     toast("Preparation saved");
   }
   checkBadges();
+}
+
+/* The order of the advanced items is kept per method, for the next preparation with it. */
+function rememberAdvOrder(methodId, keys) {
+  const id = methodById(methodId).id, now = (state.meta.advOrder || {})[id];
+  if (!keys.length || (now && now.join() === keys.join())) {
+    return;
+  }
+  state.meta.advOrder = { ...(state.meta.advOrder || {}), [id]: keys };
+  saveMeta();
 }

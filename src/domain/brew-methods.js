@@ -65,15 +65,48 @@ export function normMethod(o) {
   };
 }
 
-/* extra options per method; pouring stages are separate and only for methods with pour:true */
+/* Extra options per method; pouring stages are separate and only for methods with pour:true.
+   Under "Show advanced options" every option is an item the user can drag into the order they like (see advItems).
+   Options with the same `step` form one item, titled `stepL`, with `sl` as the shorter field label inside it.
+   An option with `byOrder` is not a field: it records which of its `o` steps the user put first. */
 export const ADV = {
   espresso: [{ k: "preinf", l: "Pre-infusion (s)", t: "num", max: 120 }, { k: "bar", l: "Pressure (bar)", t: "num", max: 20 }],
   aeropress: [{ k: "pos", l: "Position", t: "seg", o: ["Standard", "Inverted"] }, { k: "steep", l: "Steep before pressing", t: "dur", ph: "1:30" }],
   coldbrew: [{ k: "hours", l: "Steep time (hours)", t: "num", max: 200 }, { k: "where", l: "Steeped in", t: "seg", o: ["Fridge", "Room temp"] }],
-  switch: [{ k: "pourMl", l: "Pour-over, valve open (ml)", t: "num", max: 5000 }, { k: "infMl", l: "Infusion, valve closed (ml)", t: "num", max: 5000 },
-    { k: "infTime", l: "Infusion time", t: "dur", ph: "2:00" }, { k: "order", l: "Which comes first", t: "seg", o: ["Infusion", "Pour-over"] }],
+  switch: [{ k: "infMl", l: "Infusion, valve closed (ml)", sl: "Water (ml)", t: "num", max: 5000, step: "Infusion", stepL: "Infusion · valve closed" },
+    { k: "infTime", l: "Infusion time", sl: "Time", t: "dur", ph: "2:00", step: "Infusion" },
+    { k: "pourMl", l: "Pour-over, valve open (ml)", sl: "Water (ml)", t: "num", max: 5000, step: "Pour-over", stepL: "Pour-over · valve open" },
+    { k: "order", l: "Which comes first", t: "seg", o: ["Infusion", "Pour-over"], byOrder: true }],
   moka: [{ k: "start", l: "Water in the base", t: "seg", o: ["Cold", "Pre-heated"] }]
 };
+
+/**
+ * The advanced items of a method, in the order to show them: its pouring stages (key "stages") and its options,
+ * grouped by step. `saved` is the order the user last left them in for this method (keys); items it does not
+ * name follow in their default order. `extra` (one preparation's options) wins for steps it puts in order.
+ */
+export function advItems(id, saved, extra) {
+  const m = methodById(id), defs = ADV[m.id] || [], items = m.pour ? [{ key: "stages", title: "Pouring stages", defs: [] }] : [];
+  defs.filter(d => !d.byOrder).forEach(d => {
+    const key = d.step ? "step-" + d.step : d.k, it = items.find(i => i.key === key);
+    if (it) {
+      it.defs.push(d);
+    } else {
+      items.push({ key, step: d.step, title: d.step ? d.stepL : d.l, defs: [d] });
+    }
+  });
+  const rank = Array.isArray(saved) ? saved : [];
+  const at = it => rank.includes(it.key) ? rank.indexOf(it.key) : rank.length + items.indexOf(it);
+  const out = [...items].sort((a, b) => at(a) - at(b));
+  defs.filter(d => d.byOrder && extra && d.o.includes(extra[d.k])).forEach(d => {
+    const steps = out.filter(i => d.o.includes(i.step)), first = steps.find(i => i.step === extra[d.k]);
+    if (first && steps[0] !== first) {
+      out.splice(out.indexOf(first), 1);
+      out.splice(out.indexOf(steps[0]), 0, first);
+    }
+  });
+  return out;
+}
 
 export function normExtra(method, e) {
   const out = {};

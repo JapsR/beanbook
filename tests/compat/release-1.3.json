@@ -1,0 +1,690 @@
+{
+ "release": "1.3",
+ "store": {
+  "b_baero0000001": {
+   "k": "brew",
+   "id": "baero0000001",
+   "coffeeId": "cground00001",
+   "method": "aeropress",
+   "date": "2026-11-10T10:00",
+   "dose": 15,
+   "water": 200,
+   "temp": null,
+   "time": "",
+   "grind": "",
+   "rating": null,
+   "flavors": [],
+   "stages": [],
+   "extra": {
+    "pos": "Inverted",
+    "steep": "1:30"
+   },
+   "notes": "",
+   "photoId": null,
+   "morePhotoIds": []
+  },
+  "b_bcold0000001": {
+   "k": "brew",
+   "id": "bcold0000001",
+   "coffeeId": "cground00001",
+   "method": "coldbrew",
+   "date": "2026-11-11T10:00",
+   "dose": 100,
+   "water": 1000,
+   "temp": null,
+   "time": "",
+   "grind": "",
+   "rating": null,
+   "flavors": [],
+   "stages": [],
+   "extra": {
+    "hours": 16,
+    "where": "Fridge"
+   },
+   "notes": "",
+   "photoId": null,
+   "morePhotoIds": []
+  },
+  "b_bespresso001": {
+   "k": "brew",
+   "id": "bespresso001",
+   "coffeeId": "cground00001",
+   "method": "espresso",
+   "date": "2026-11-09T10:00",
+   "dose": 18,
+   "water": 36,
+   "temp": null,
+   "time": "0:28",
+   "grind": "",
+   "rating": null,
+   "flavors": [],
+   "stages": [],
+   "extra": {
+    "preinf": 5,
+    "bar": 9
+   },
+   "notes": "",
+   "photoId": null,
+   "morePhotoIds": []
+  },
+  "b_bkalita00001": {
+   "k": "brew",
+   "id": "bkalita00001",
+   "coffeeId": "cdak00000001",
+   "method": "xkalitawave1",
+   "date": "2026-11-08T09:00",
+   "dose": 18,
+   "water": 300,
+   "temp": null,
+   "time": "",
+   "grind": "",
+   "rating": 3.5,
+   "flavors": [],
+   "stages": [],
+   "extra": {},
+   "notes": "",
+   "photoId": null,
+   "morePhotoIds": []
+  },
+  "b_bmoka0000001": {
+   "k": "brew",
+   "id": "bmoka0000001",
+   "coffeeId": "cground00001",
+   "method": "moka",
+   "date": "2026-11-12T10:00",
+   "dose": 20,
+   "water": 200,
+   "temp": null,
+   "time": "",
+   "grind": "",
+   "rating": 2.75,
+   "flavors": [],
+   "stages": [],
+   "extra": {
+    "start": "Pre-heated"
+   },
+   "notes": "",
+   "photoId": null,
+   "morePhotoIds": []
+  },
+  "b_bswitch00001": {
+   "k": "brew",
+   "id": "bswitch00001",
+   "coffeeId": "cfull0000001",
+   "method": "xswitchmeth1",
+   "date": "2026-11-07T08:00",
+   "dose": 16,
+   "water": 240,
+   "temp": null,
+   "time": "",
+   "grind": "",
+   "rating": 4,
+   "flavors": [],
+   "stages": [
+    {
+     "t": "0:00",
+     "g": 60,
+     "note": "closed"
+    },
+    {
+     "t": "1:30",
+     "g": 240,
+     "note": "open"
+    }
+   ],
+   "extra": {},
+   "notes": "",
+   "photoId": null,
+   "morePhotoIds": []
+  },
+  "b_bunknown0001": {
+   "k": "brew",
+   "id": "bunknown0001",
+   "coffeeId": "cdak00000001",
+   "method": "somefuturemethod",
+   "date": "2026-11-13T10:00",
+   "dose": 12,
+   "water": 200,
+   "temp": null,
+   "time": "",
+   "grind": "",
+   "rating": null,
+   "flavors": [],
+   "stages": [],
+   "extra": {
+    "future": "kept"
+   },
+   "notes": "",
+   "photoId": null,
+   "morePhotoIds": [],
+   "futureField": "kept too"
+  },
+  "b_bv6000000001": {
+   "k": "brew",
+   "id": "bv6000000001",
+   "coffeeId": "cfull0000001",
+   "method": "v60",
+   "date": "2026-11-06T08:15",
+   "dose": 15,
+   "water": 250,
+   "temp": 94,
+   "time": "3:10",
+   "grind": "Comandante 24",
+   "rating": 4.25,
+   "flavors": [
+    "Blackcurrant",
+    "Juicy",
+    "My own note"
+   ],
+   "stages": [
+    {
+     "t": "0:00",
+     "g": 50,
+     "note": "bloom"
+    },
+    {
+     "t": "0:45",
+     "g": 150,
+     "note": ""
+    },
+    {
+     "t": "1:30",
+     "g": 250,
+     "note": "swirl"
+    }
+   ],
+   "extra": {},
+   "notes": "Very *sweet*.",
+   "photoId": "phbrew000001",
+   "morePhotoIds": [
+    "phbrew000002"
+   ]
+  },
+  "c_cdak00000001": {
+   "k": "coffee",
+   "id": "cdak00000001",
+   "name": "Cream Donut",
+   "roaster": "DAK",
+   "origin": "",
+   "process": "Anaerobic",
+   "roast": "light",
+   "form": "beans",
+   "roastDate": "",
+   "bought": "",
+   "weight": null,
+   "price": null,
+   "notes": "",
+   "photoId": null,
+   "region": "",
+   "producer": "",
+   "variety": "",
+   "altitude": null,
+   "roastFor": "",
+   "roasterNotes": "",
+   "finished": false,
+   "createdAt": 1793200000000
+  },
+  "c_cfull0000001": {
+   "k": "coffee",
+   "id": "cfull0000001",
+   "name": "Kiambu AA",
+   "roaster": "Friedhats",
+   "origin": "Kenya",
+   "process": "Washed",
+   "roast": "medium-light",
+   "form": "beans",
+   "roastDate": "2026-11-01",
+   "bought": "2026-11-05",
+   "weight": 250,
+   "price": 17.5,
+   "notes": "**Bright**, blackcurrant.\n\n- second bag\n- grind finer",
+   "photoId": "phcoffee0001",
+   "region": "Kiambu",
+   "producer": "Gethumbwini Estate",
+   "variety": "SL28, SL34",
+   "altitude": 1750,
+   "roastFor": "filter",
+   "roasterNotes": "Blackcurrant, tomato, cane sugar",
+   "finished": false,
+   "createdAt": 1793000000000
+  },
+  "c_cground00001": {
+   "k": "coffee",
+   "id": "cground00001",
+   "name": "House Blend",
+   "roaster": "Local",
+   "origin": "",
+   "process": "",
+   "roast": "dark",
+   "form": "ground",
+   "roastDate": "",
+   "bought": "",
+   "weight": null,
+   "price": null,
+   "notes": "",
+   "photoId": null,
+   "region": "",
+   "producer": "",
+   "variety": "",
+   "altitude": null,
+   "roastFor": "",
+   "roasterNotes": "",
+   "finished": true,
+   "createdAt": 1793100000000
+  },
+  "meta": {
+   "k": "meta",
+   "badges": {
+    "firstsip": {
+     "level": 1,
+     "at": "2026-11-01"
+    },
+    "stocked": {
+     "level": 1,
+     "at": "2026-12-13"
+    },
+    "actor": {
+     "level": 3,
+     "at": "2026-12-13"
+    },
+    "second": {
+     "level": 3,
+     "at": "2026-12-13"
+    },
+    "roasters": {
+     "level": 1,
+     "at": "2026-12-13"
+    },
+    "streak": {
+     "level": 2,
+     "at": "2026-12-13"
+    },
+    "weekend": {
+     "level": 1,
+     "at": "2026-12-13"
+    },
+    "fresh": {
+     "level": 1,
+     "at": "2026-12-13"
+    },
+    "cold": {
+     "level": 1,
+     "at": "2026-12-13"
+    },
+    "bottom": {
+     "level": 1,
+     "at": "2026-12-13"
+    }
+   },
+   "exports": 0,
+   "demoOff": false,
+   "methods": [
+    {
+     "id": "xswitchmeth1",
+     "name": "Hario Switch",
+     "ab": "HS",
+     "c": "#C2187A",
+     "pour": true,
+     "timer": true
+    },
+    {
+     "id": "xkalitawave1",
+     "name": "Kalita Wave",
+     "ab": "KW",
+     "c": "#1E88E5",
+     "pour": true,
+     "timer": true
+    }
+   ],
+   "schema": 1
+  },
+  "p_phbrew000001": {
+   "k": "photo",
+   "d": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k="
+  },
+  "p_phbrew000002": {
+   "k": "photo",
+   "d": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k="
+  },
+  "p_phcoffee0001": {
+   "k": "photo",
+   "d": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k="
+  }
+ },
+ "export": {
+  "format": "beanbook",
+  "version": 1,
+  "app": "Beanbook",
+  "exportedAt": "2026-12-13T21:32:27.850Z",
+  "exportedAtLocal": "2026-12-13T22:32",
+  "coffees": [
+   {
+    "id": "cfull0000001",
+    "name": "Kiambu AA",
+    "roaster": "Friedhats",
+    "origin": "Kenya",
+    "process": "Washed",
+    "roast": "medium-light",
+    "form": "beans",
+    "roastDate": "2026-11-01",
+    "bought": "2026-11-05",
+    "weight": 250,
+    "price": 17.5,
+    "notes": "**Bright**, blackcurrant.\n\n- second bag\n- grind finer",
+    "photoId": "phcoffee0001",
+    "region": "Kiambu",
+    "producer": "Gethumbwini Estate",
+    "variety": "SL28, SL34",
+    "altitude": 1750,
+    "roastFor": "filter",
+    "roasterNotes": "Blackcurrant, tomato, cane sugar",
+    "finished": false,
+    "createdAt": 1793000000000
+   },
+   {
+    "id": "cground00001",
+    "name": "House Blend",
+    "roaster": "Local",
+    "origin": "",
+    "process": "",
+    "roast": "dark",
+    "form": "ground",
+    "roastDate": "",
+    "bought": "",
+    "weight": null,
+    "price": null,
+    "notes": "",
+    "photoId": null,
+    "region": "",
+    "producer": "",
+    "variety": "",
+    "altitude": null,
+    "roastFor": "",
+    "roasterNotes": "",
+    "finished": true,
+    "createdAt": 1793100000000
+   },
+   {
+    "id": "cdak00000001",
+    "name": "Cream Donut",
+    "roaster": "DAK",
+    "origin": "",
+    "process": "Anaerobic",
+    "roast": "light",
+    "form": "beans",
+    "roastDate": "",
+    "bought": "",
+    "weight": null,
+    "price": null,
+    "notes": "",
+    "photoId": null,
+    "region": "",
+    "producer": "",
+    "variety": "",
+    "altitude": null,
+    "roastFor": "",
+    "roasterNotes": "",
+    "finished": false,
+    "createdAt": 1793200000000
+   }
+  ],
+  "brews": [
+   {
+    "id": "bv6000000001",
+    "coffeeId": "cfull0000001",
+    "method": "v60",
+    "date": "2026-11-06T08:15",
+    "dose": 15,
+    "water": 250,
+    "temp": 94,
+    "time": "3:10",
+    "grind": "Comandante 24",
+    "rating": 4.25,
+    "flavors": [
+     "Blackcurrant",
+     "Juicy",
+     "My own note"
+    ],
+    "stages": [
+     {
+      "t": "0:00",
+      "g": 50,
+      "note": "bloom"
+     },
+     {
+      "t": "0:45",
+      "g": 150,
+      "note": ""
+     },
+     {
+      "t": "1:30",
+      "g": 250,
+      "note": "swirl"
+     }
+    ],
+    "extra": {},
+    "notes": "Very *sweet*.",
+    "photoId": "phbrew000001",
+    "morePhotoIds": [
+     "phbrew000002"
+    ]
+   },
+   {
+    "id": "bswitch00001",
+    "coffeeId": "cfull0000001",
+    "method": "xswitchmeth1",
+    "date": "2026-11-07T08:00",
+    "dose": 16,
+    "water": 240,
+    "temp": null,
+    "time": "",
+    "grind": "",
+    "rating": 4,
+    "flavors": [],
+    "stages": [
+     {
+      "t": "0:00",
+      "g": 60,
+      "note": "closed"
+     },
+     {
+      "t": "1:30",
+      "g": 240,
+      "note": "open"
+     }
+    ],
+    "extra": {},
+    "notes": "",
+    "photoId": null,
+    "morePhotoIds": []
+   },
+   {
+    "id": "bkalita00001",
+    "coffeeId": "cdak00000001",
+    "method": "xkalitawave1",
+    "date": "2026-11-08T09:00",
+    "dose": 18,
+    "water": 300,
+    "temp": null,
+    "time": "",
+    "grind": "",
+    "rating": 3.5,
+    "flavors": [],
+    "stages": [],
+    "extra": {},
+    "notes": "",
+    "photoId": null,
+    "morePhotoIds": []
+   },
+   {
+    "id": "bespresso001",
+    "coffeeId": "cground00001",
+    "method": "espresso",
+    "date": "2026-11-09T10:00",
+    "dose": 18,
+    "water": 36,
+    "temp": null,
+    "time": "0:28",
+    "grind": "",
+    "rating": null,
+    "flavors": [],
+    "stages": [],
+    "extra": {
+     "preinf": 5,
+     "bar": 9
+    },
+    "notes": "",
+    "photoId": null,
+    "morePhotoIds": []
+   },
+   {
+    "id": "baero0000001",
+    "coffeeId": "cground00001",
+    "method": "aeropress",
+    "date": "2026-11-10T10:00",
+    "dose": 15,
+    "water": 200,
+    "temp": null,
+    "time": "",
+    "grind": "",
+    "rating": null,
+    "flavors": [],
+    "stages": [],
+    "extra": {
+     "pos": "Inverted",
+     "steep": "1:30"
+    },
+    "notes": "",
+    "photoId": null,
+    "morePhotoIds": []
+   },
+   {
+    "id": "bcold0000001",
+    "coffeeId": "cground00001",
+    "method": "coldbrew",
+    "date": "2026-11-11T10:00",
+    "dose": 100,
+    "water": 1000,
+    "temp": null,
+    "time": "",
+    "grind": "",
+    "rating": null,
+    "flavors": [],
+    "stages": [],
+    "extra": {
+     "hours": 16,
+     "where": "Fridge"
+    },
+    "notes": "",
+    "photoId": null,
+    "morePhotoIds": []
+   },
+   {
+    "id": "bmoka0000001",
+    "coffeeId": "cground00001",
+    "method": "moka",
+    "date": "2026-11-12T10:00",
+    "dose": 20,
+    "water": 200,
+    "temp": null,
+    "time": "",
+    "grind": "",
+    "rating": 2.75,
+    "flavors": [],
+    "stages": [],
+    "extra": {
+     "start": "Pre-heated"
+    },
+    "notes": "",
+    "photoId": null,
+    "morePhotoIds": []
+   },
+   {
+    "id": "bunknown0001",
+    "coffeeId": "cdak00000001",
+    "method": "somefuturemethod",
+    "date": "2026-11-13T10:00",
+    "dose": 12,
+    "water": 200,
+    "temp": null,
+    "time": "",
+    "grind": "",
+    "rating": null,
+    "flavors": [],
+    "stages": [],
+    "extra": {
+     "future": "kept"
+    },
+    "notes": "",
+    "photoId": null,
+    "morePhotoIds": [],
+    "futureField": "kept too"
+   }
+  ],
+  "photos": {
+   "phcoffee0001": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k=",
+   "phbrew000001": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k=",
+   "phbrew000002": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k="
+  },
+  "badges": {
+   "firstsip": {
+    "level": 1,
+    "at": "2026-11-01"
+   },
+   "stocked": {
+    "level": 1,
+    "at": "2026-12-13"
+   },
+   "actor": {
+    "level": 3,
+    "at": "2026-12-13"
+   },
+   "second": {
+    "level": 3,
+    "at": "2026-12-13"
+   },
+   "roasters": {
+    "level": 1,
+    "at": "2026-12-13"
+   },
+   "streak": {
+    "level": 2,
+    "at": "2026-12-13"
+   },
+   "weekend": {
+    "level": 1,
+    "at": "2026-12-13"
+   },
+   "fresh": {
+    "level": 1,
+    "at": "2026-12-13"
+   },
+   "cold": {
+    "level": 1,
+    "at": "2026-12-13"
+   },
+   "bottom": {
+    "level": 1,
+    "at": "2026-12-13"
+   }
+  },
+  "methods": [
+   {
+    "id": "xswitchmeth1",
+    "name": "Hario Switch",
+    "ab": "HS",
+    "c": "#C2187A",
+    "pour": true,
+    "timer": true
+   },
+   {
+    "id": "xkalitawave1",
+    "name": "Kalita Wave",
+    "ab": "KW",
+    "c": "#1E88E5",
+    "pour": true,
+    "timer": true
+   }
+  ]
+ }
+}

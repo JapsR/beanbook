@@ -1,0 +1,207 @@
+{
+ "format": "beanbook",
+ "version": 1,
+ "app": "Beanbook",
+ "methods": [
+  {
+   "id": "xswitchmeth1",
+   "name": "Hario Switch",
+   "c": "#C2187A",
+   "pour": true
+  },
+  {
+   "id": "xkalitawave1",
+   "name": "Kalita Wave",
+   "c": "#1E88E5",
+   "pour": true
+  }
+ ],
+ "photos": {
+  "phcoffee0001": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k=",
+  "phbrew000001": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k=",
+  "phbrew000002": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k="
+ },
+ "badges": {
+  "firstsip": {
+   "level": 1,
+   "at": "2026-11-01"
+  }
+ },
+ "coffees": [
+  {
+   "id": "cfull0000001",
+   "name": "Kiambu AA",
+   "roaster": "Friedhats",
+   "origin": "Kenya",
+   "process": "Washed",
+   "roast": "medium-light",
+   "form": "beans",
+   "roastDate": "2026-11-01",
+   "bought": "2026-11-05",
+   "weight": 250,
+   "price": 17.5,
+   "notes": "**Bright**, blackcurrant.\n\n- second bag\n- grind finer",
+   "photoId": "phcoffee0001",
+   "region": "Kiambu",
+   "producer": "Gethumbwini Estate",
+   "variety": "SL28, SL34",
+   "altitude": 1750,
+   "roastFor": "filter",
+   "roasterNotes": "Blackcurrant, tomato, cane sugar",
+   "finished": false,
+   "createdAt": 1793000000000
+  },
+  {
+   "id": "cground00001",
+   "name": "House Blend",
+   "roaster": "Local",
+   "form": "ground",
+   "roast": "dark",
+   "finished": true,
+   "createdAt": 1793100000000
+  },
+  {
+   "id": "cdak00000001",
+   "name": "Cream Donut",
+   "roaster": "DAK",
+   "process": "Anaerobic",
+   "roast": "light",
+   "createdAt": 1793200000000
+  }
+ ],
+ "brews": [
+  {
+   "id": "bv6000000001",
+   "coffeeId": "cfull0000001",
+   "method": "v60",
+   "date": "2026-11-06T08:15",
+   "dose": 15,
+   "water": 250,
+   "temp": 94,
+   "time": "3:10",
+   "grind": "Comandante 24",
+   "rating": 4.25,
+   "flavors": [
+    "Blackcurrant",
+    "Juicy",
+    "My own note"
+   ],
+   "stages": [
+    {
+     "t": "0:00",
+     "g": 50,
+     "note": "bloom"
+    },
+    {
+     "t": "0:45",
+     "g": 150,
+     "note": ""
+    },
+    {
+     "t": "1:30",
+     "g": 250,
+     "note": "swirl"
+    }
+   ],
+   "notes": "Very *sweet*.",
+   "photoId": "phbrew000001",
+   "morePhotoIds": [
+    "phbrew000002"
+   ],
+   "extra": {}
+  },
+  {
+   "id": "bswitch00001",
+   "coffeeId": "cfull0000001",
+   "method": "xswitchmeth1",
+   "date": "2026-11-07T08:00",
+   "dose": 16,
+   "water": 240,
+   "rating": 4,
+   "stages": [
+    {
+     "t": "0:00",
+     "g": 60,
+     "note": "closed"
+    },
+    {
+     "t": "1:30",
+     "g": 240,
+     "note": "open"
+    }
+   ],
+   "extra": {}
+  },
+  {
+   "id": "bkalita00001",
+   "coffeeId": "cdak00000001",
+   "method": "xkalitawave1",
+   "date": "2026-11-08T09:00",
+   "dose": 18,
+   "water": 300,
+   "rating": 3.5,
+   "extra": {}
+  },
+  {
+   "id": "bespresso001",
+   "coffeeId": "cground00001",
+   "method": "espresso",
+   "date": "2026-11-09T10:00",
+   "dose": 18,
+   "water": 36,
+   "time": "0:28",
+   "extra": {
+    "preinf": 5,
+    "bar": 9
+   }
+  },
+  {
+   "id": "baero0000001",
+   "coffeeId": "cground00001",
+   "method": "aeropress",
+   "date": "2026-11-10T10:00",
+   "dose": 15,
+   "water": 200,
+   "extra": {
+    "pos": "Inverted",
+    "steep": "1:30"
+   }
+  },
+  {
+   "id": "bcold0000001",
+   "coffeeId": "cground00001",
+   "method": "coldbrew",
+   "date": "2026-11-11T10:00",
+   "dose": 100,
+   "water": 1000,
+   "extra": {
+    "hours": 16,
+    "where": "Fridge"
+   }
+  },
+  {
+   "id": "bmoka0000001",
+   "coffeeId": "cground00001",
+   "method": "moka",
+   "date": "2026-11-12T10:00",
+   "dose": 20,
+   "water": 200,
+   "rating": 2.75,
+   "extra": {
+    "start": "Pre-heated"
+   }
+  },
+  {
+   "id": "bunknown0001",
+   "coffeeId": "cdak00000001",
+   "method": "somefuturemethod",
+   "date": "2026-11-13T10:00",
+   "dose": 12,
+   "water": 200,
+   "extra": {
+    "future": "kept"
+   },
+   "futureField": "kept too"
+  }
+ ]
+}

@@ -40,9 +40,109 @@
 
 .stage {
   display: grid;
-  grid-template-columns: 66px 70px 1fr 36px;
-  gap: 8px;
+  grid-template-columns: 18px 64px 66px 1fr 36px;
+  gap: 7px;
   align-items: center;
+}
+
+.stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Advanced items: each one can be dragged (ui/drag-sort.js) */
+.adv-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adv summary {
+  gap: 4px;
+  margin-left: -6px;
+}
+
+.opt-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opt-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 12px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opt-item.single {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 10px;
+}
+
+.opt-item.single > .f {
+  flex: 1;
+  min-width: 0;
+}
+
+.opt-item.single > .grip {
+  height: 46px;
+}
+
+.opt-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  font-size: 14.5px;
+}
+
+.opt-item > .grid2 {
+  margin-left: 24px;
+}
+
+[data-sort] {
+  position: relative;
+}
+
+.grip {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 40px;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  flex: none;
+}
+
+.sortable {
+  -webkit-touch-callout: none;
+  transition: scale .25s ease, box-shadow .2s ease;
+}
+
+.sortable.pressing {
+  scale: .985;
+}
+
+.sortable.dragging {
+  z-index: 5;
+  scale: 1.02;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+  cursor: grabbing;
+}
+
+.sorting, .sorting * {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
 }
 
 .stage.hd {

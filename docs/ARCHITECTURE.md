@@ -42,6 +42,10 @@ name, then add the handler to that feature's `*-actions.js`.
   IndexedDB, otherwise memory only.
 - **Schema changes**: bump `SCHEMA` in `domain/schema.js` and add a step to `MIGRATIONS`. Stored data
   and imported files are upgraded step by step. Never rename or reshape a field without a migration.
+- **Backwards compatibility** is a release rule: data from any earlier release must load in a newer one.
+  `tests/compat.test.mjs` checks it against a snapshot of every release (`tests/compat/`); publishing
+  waits for it. Intended changes to old data are listed in `tests/compat/known-changes.mjs`. The steps
+  are in the README under "Releasing".
 
 ## Build
 
