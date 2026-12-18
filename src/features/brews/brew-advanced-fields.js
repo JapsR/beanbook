@@ -5,7 +5,7 @@
  * which sections are collapsed in meta.advClosed (kept as soon as a section is opened or closed).
  */
 import { $, esc } from "../../core/dom.js";
-import { fieldType } from "../../ui/field-types.js";
+import { durationField, fieldType } from "../../ui/field-types.js";
 import { icon } from "../../ui/icons.js";
 import { ADV, advItems, methodById } from "../../domain/brew-methods.js";
 import { state } from "../../data/state.js";
@@ -17,15 +17,17 @@ const grip = `<span class="grip" aria-hidden="true">${icon("grip", 18)}</span>`;
 export const stageRow = x => {
   const n = ++stageN;
   x = x || {};
-  return `<div class="stage sortable">${grip}<input id="st-t-${n}" name="st-t" type="text" ${fieldType("duration")} maxlength="8" placeholder="0:45" aria-label="Start time" value="${esc(x.t)}"><input id="st-g-${n}" name="st-g" type="text" ${fieldType("decimal")} placeholder="g" aria-label="Pour to grams" value="${x.g ?? ""}"><input id="st-n-${n}" name="st-n" type="text" maxlength="40" placeholder="Bloom, swirl…" aria-label="Stage note" value="${esc(x.note)}"><button class="ib" type="button" data-act="stage-del" aria-label="Remove stage">${icon("close", 18)}</button></div>`;
+  return `<div class="stage sortable">${grip}${durationField(`id="st-t-${n}" name="st-t" maxlength="8" placeholder="0:45" aria-label="Start time" value="${esc(x.t)}"`)}<input id="st-g-${n}" name="st-g" type="text" ${fieldType("decimal")} placeholder="g" aria-label="Pour to grams" value="${x.g ?? ""}"><input id="st-n-${n}" name="st-n" type="text" maxlength="40" placeholder="Bloom, swirl…" aria-label="Stage note" value="${esc(x.note)}"><button class="ib" type="button" data-act="stage-del" aria-label="Remove stage">${icon("close", 18)}</button></div>`;
 };
 
 /* The order the user last left this method's items in. */
 export const savedAdvOrder = id => ((state.meta.advOrder || {})[methodById(id).id]);
 
+const optInput = (d, attrs) => d.t === "dur" ? durationField(attrs) : `<input type="text" ${fieldType(d.t === "num" ? "decimal" : "")} ${attrs}>`;
+
 const optField = (d, ex, label) => d.t === "seg"
   ? `<div class="f wide"><span class="lbl">${label}</span><div class="seg">${["", ...d.o].map((o, i) => `<label><input type="radio" name="ex-${d.k}" id="ex-${d.k}-${i}" value="${o}" ${(ex[d.k] || "") === o ? "checked" : ""}><span>${o || "Not set"}</span></label>`).join("")}</div></div>`
-  : `<div class="f"><label for="ex-${d.k}">${label}</label><input id="ex-${d.k}" name="ex-${d.k}" type="text" ${fieldType(d.t === "num" ? "decimal" : d.t === "dur" ? "duration" : "")} maxlength="20" placeholder="${d.ph || ""}" value="${esc(ex[d.k] ?? "")}"></div>`;
+  : `<div class="f"><label for="ex-${d.k}">${label}</label>${optInput(d, `id="ex-${d.k}" name="ex-${d.k}" maxlength="20" placeholder="${d.ph || ""}" value="${esc(ex[d.k] ?? "")}"`)}</div>`;
 
 /* The sections the user last left collapsed for this method. */
 const closedAdv = id => ((state.meta.advClosed || {})[methodById(id).id]) || [];

@@ -30,7 +30,7 @@ export function bindEvents() {
     if (e.target.classList?.contains("scrim")) {
       scrimPressed(isTypingField(active));   // a tap beside the sheet to hide the keyboard must not close it
     }
-    if (!isTypingField(active)) {
+    if (!isTypingField(active) || e.target.closest(".dur-colon")) {
       return;
     }
     const ctl = e.target.closest("input, textarea, select, button, label, summary, a, [data-act]");
@@ -41,6 +41,11 @@ export function bindEvents() {
       return;  // moving to another text field: the browser handles that
     }
     active.blur();
+  });
+  document.addEventListener("mousedown", e => {   // the ":" key must not take the focus (and the keyboard) away
+    if (e.target.closest(".dur-colon")) {
+      e.preventDefault();
+    }
   });
   document.addEventListener("click", e => {
     const el = e.target.closest("[data-act]");
@@ -55,6 +60,7 @@ export function bindEvents() {
   });
   document.addEventListener("submit", e => {
     e.preventDefault();
+    e.target.querySelectorAll("[data-field]").forEach(finishField);   // Enter submits without leaving the field
     if (e.target.id === "coffee-form") {
       saveCoffee(e.target);
     } else if (e.target.id === "brew-form") {

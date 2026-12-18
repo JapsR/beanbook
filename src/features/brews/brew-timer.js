@@ -8,7 +8,7 @@
  * Methods with timer:false (filter machine, cold brew, "Other") show only the brew time field.
  */
 import { $, esc } from "../../core/dom.js";
-import { fieldType, formatDuration } from "../../ui/field-types.js";
+import { durationField, formatDuration } from "../../ui/field-types.js";
 import { icon } from "../../ui/icons.js";
 import { hasTimer, methodById } from "../../domain/brew-methods.js";
 import { stageRow } from "./brew-advanced-fields.js";
@@ -22,7 +22,7 @@ export const timerBox = (time, methodId) => `<div class="timer" id="brew-timer" 
     <div class="timer-btns"><button class="btn small ghost timer-reset" type="button" data-act="timer-reset" id="bt-reset" aria-label="Reset timer" title="Reset" disabled>${icon("rot", 18)}</button>
     <button class="btn small" type="button" data-act="timer-pour" id="bt-pour" ${methodById(methodId).pour ? "" : "hidden"}>${icon("drop", 18)}Pour</button>
     <button class="btn small primary" type="button" data-act="timer-toggle" id="bt-toggle">Start</button></div></div>
-  <div class="f"><label for="b-time">Brew time</label><input id="b-time" name="time" type="text" ${fieldType("duration")} placeholder="2:30" maxlength="12" value="${esc(time)}"></div>
+  <div class="f"><label for="b-time">Brew time</label>${durationField(`id="b-time" name="time" placeholder="2:30" maxlength="12" value="${esc(time)}"`)}</div>
   <p class="hint">Start the timer when the water hits the coffee. Pausing fills in the brew time.</p></div>`;
 
 /* Called whenever the form opens, so a new preparation always starts from 0:00. */

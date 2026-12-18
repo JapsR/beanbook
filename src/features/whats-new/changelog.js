@@ -4,6 +4,12 @@
  */
 export const CHANGELOG = [
   {
+    v: "1.6", date: "2026-12-18", items: [
+      "Type times with a colon: on a phone, every time field now has a **:** key while you fill it in. Typing only the digits still works.",
+      "Times of ten minutes and longer can be typed as digits too: 1 0 0 0 becomes 10:00."
+    ]
+  },
+  {
     v: "1.5", date: "2026-12-14", items: [
       "Put the advanced options in your own order: hold a section, an option or a pouring stage (or drag its ⠿ grip) and move it. The list moves along as you drag. Your order is kept for that method, for the next preparation.",
       "For the **Hario Switch**, the order of *Pour-over* and *Infusion* now says which comes first."

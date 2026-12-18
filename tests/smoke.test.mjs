@@ -81,6 +81,47 @@ test("add a coffee and a preparation, export, reload and import", async () => {
   assert.deepEqual(errors, []);
 });
 
+test("times: the colon key on a phone, typed colons and digits only", async () => {
+  const page = await (await browser.newContext({ reducedMotion: "reduce", hasTouch: true, isMobile: true, viewport: { width: 360, height: 740 } })).newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.goto(url);
+  await page.tap("#fab");
+  await page.fill("#c-name", "Time Bean");
+  await page.fill("#c-roaster", "R");
+  await page.click("#coffee-form button[type=submit]");
+  await page.waitForSelector(".cover h1");
+  if (await page.$(".sheet .won")) await page.click(".sheet [data-act=close-sheet]");
+  await page.tap("#fab");
+  await page.tap("label:has(#m-switch)");
+  if (!(await page.isChecked("#adv-toggle"))) await page.tap("label:has(#adv-toggle)");
+  await page.tap("[data-act=stage-add]");
+
+  for (const sel of ["#b-time", "#stage-list .stage:last-child [name=st-t]", "#ex-infTime"]) {
+    const key = page.locator(sel).locator("xpath=../button");
+    assert.equal(await key.isVisible(), false, "no key until the field is used");
+    // "|" taps the colon key, everything else is typed
+    for (const [typed, want] of [["2|30", "2:30"], ["10|00", "10:00"], ["2|", "2:00"], ["|45", "0:45"], ["2||05", "2:05"], ["2:30", "2:30"], ["230", "2:30"], ["1000", "10:00"], ["12345", "1:23:45"], ["1|02|03", "1:02:03"], ["90", "1:30"]]) {
+      await page.fill(sel, "");
+      await page.tap(sel);
+      for (const c of typed) {
+        if (c === "|") await key.tap(); else await page.keyboard.type(c);
+        assert.equal(await page.$eval(sel, el => el === document.activeElement), true, "the field keeps the focus");
+      }
+      await page.$eval(sel, el => el.blur());
+      assert.equal(await page.inputValue(sel), want, `${sel}: ${typed}`);
+    }
+  }
+  // Enter saves without leaving the field: the time is still tidied
+  await page.fill("#b-time", "");
+  await page.tap("#b-time");
+  await page.keyboard.type("3:");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#brew-form", { state: "detached" });
+  assert.match(await page.textContent("body"), /3:00/);
+  assert.deepEqual(errors, []);
+});
+
 test("Hario Switch: pour-over and infusion split, old custom Switch folded in, What's new after an update", async () => {
   const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
   const errors = [];

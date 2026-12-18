@@ -45,6 +45,13 @@
   align-items: center;
 }
 
+@media (any-pointer:coarse) {   /* room for the ":" key */
+  .stage {
+    grid-template-columns: 18px 86px 60px 1fr 36px;
+    gap: 6px;
+  }
+}
+
 .stage-list {
   display: flex;
   flex-direction: column;

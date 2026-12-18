@@ -2,6 +2,7 @@
  * Maps every data-act="<name>" in the markup to its handler. Feature folders own their handlers; navigation lives here.
  */
 import { discardSheet, dismissSheet, keepEditing, scrimTapped } from "../ui/sheet.js";
+import { typeColon } from "../ui/field-types.js";
 import { ui } from "../data/state.js";
 import { backupActions } from "../features/backup/backup-actions.js";
 import { badgeActions } from "../features/badges/badge-actions.js";
@@ -28,5 +29,6 @@ export const actions = {
     ui.jm = id;
     render();
   },
+  "type-colon": (id, el) => typeColon(el),
   retry: () => boot()
 };

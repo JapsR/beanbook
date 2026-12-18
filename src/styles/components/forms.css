@@ -314,3 +314,48 @@ input[type=range]::-moz-range-thumb {
   font-weight: 700;
   color: var(--accent);
 }
+
+/* Duration fields: a ":" key inside the field while typing, as phone number pads have none. */
+.dur {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.dur-colon {
+  display: none;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  width: 48px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+
+.dur-colon:active {
+  background: var(--line);
+}
+
+@media (any-pointer:coarse) {
+  .dur:focus-within .dur-colon {
+    display: grid;
+  }
+
+  .f .dur:focus-within input[type=text] {
+    padding-right: 56px;
+  }
+}
+
+.stage .dur-colon {
+  width: 34px;
+}
+
+.stage .dur input {
+  padding-right: 4px;
+}
