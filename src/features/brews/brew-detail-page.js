@@ -22,7 +22,7 @@ export function brewPage(b) {
   <div class="big-score"><b class="num">${fmtRate(b.rating)}</b><div>${pips(b.rating)}<div class="sub" style="font-size:13px;margin-top:8px">${b.rating == null ? "Not rated yet" : "out of 5"}</div></div></div>
   <div class="facts">${fact("Coffee", b.dose ? fmtNum(b.dose) + " g" : "–")}${fact(m.out || "Water", b.water ? fmtNum(b.water, 0) + " g" : "–")}${fact("Ratio", ratio(b) || "–")}${fact("Temp", b.temp ? fmtNum(b.temp, 0) + " °C" : "–")}${fact("Time", b.time || "–")}${fact("Grind", b.grind || "–")}</div>
   ${Object.keys(b.extra).length ? `<div class="section"><h3>Advanced</h3></div><div class="cmp">${[...advItems(m.id, savedAdvOrder(m.id)).filter(it => it.def).map(it => it.def), ...(RETIRED[m.id] || [])].filter(d => b.extra[d.k] != null).map(d => `<div class="kv"><span>${d.l}</span><b class="num">${esc(b.extra[d.k])}</b></div>`).join("")}</div>` : ""}
-  ${b.stages.length && m.pour ? `<div class="section"><h3>Pouring stages</h3><span>${b.stages.length} ${b.stages.length === 1 ? "stage" : "stages"}</span></div>${stageTable(b.stages, m)}` : ""}
+  ${b.stages.length && m.pour ? `<div class="section"><h3>Pouring Stages</h3><span>${b.stages.length} ${b.stages.length === 1 ? "stage" : "stages"}</span></div>${stageTable(b.stages, m)}` : ""}
   ${b.flavors.length ? `<div class="section"><h3>Tasting notes</h3></div><div class="tags">${b.flavors.map(f => `<span class="tag" style="font-size:13px;padding:6px 11px;border-radius:10px;background:var(--surface)">${esc(f)}</span>`).join("")}</div>` : ""}
   ${b.notes ? `<div class="note md">${markdown(b.notes)}</div>` : ""}
   ${ps.length === 1 ? `<div class="photo-full"><img src="${ps[0]}" alt="Photo of this preparation"></div>` : ""}

@@ -28,7 +28,7 @@ const closedAdv = id => ((state.meta.advClosed || {})[methodById(id).id]) || [];
 
 const section = (key, title, body, id) => `<details class="adv sortable" data-key="${key}" ${closedAdv(id).includes(key) ? "" : "open"}><summary>${grip}<span>${esc(title)}</span></summary><div class="adv-body">${body}</div></details>`;
 
-const stagesSection = (stages, id) => section("stages", "Advanced: pouring stages", `${stageEditor(stages, methodById(id))}
+const stagesSection = (stages, id) => section("stages", "Pouring Stages", `${stageEditor(stages, methodById(id))}
   <div class="row-btns"><button class="btn small" type="button" data-act="stage-add">${icon("plus", 18)}Add stage</button><button class="btn small ghost" type="button" data-act="stage-preset">Bloom + 2 pours</button></div>
   <p class="hint">Tap a stage to edit it. Pour to is the total on the scale when the stage ends.</p>`, id);
 
