@@ -10,16 +10,15 @@ import { fieldType } from "../../ui/field-types.js";
 import { closeSheet, guardSheet, openSheet, sheetHeader } from "../../ui/sheet.js";
 import { toast } from "../../ui/toast.js";
 import { NOTES_MAX, moreOn, normCoffee } from "../../domain/records.js";
-import { ORIGINS, PROCESSES, ROASTN, ROASTV } from "../../domain/vocabulary.js";
+import { ORIGINS, ROASTN, ROASTV } from "../../domain/vocabulary.js";
 import { dropDemo } from "../../data/demo-data.js";
 import { coffees, state } from "../../data/state.js";
 import { Store } from "../../data/storage.js";
 import { checkBadges } from "../badges/badge-progress.js";
+import { processButton, processChoices, readProcess } from "./process-field.js";
 import { applyPhoto, photoField, setFormPhotos } from "../photos/photo-field.js";
 import { render } from "../../app/render.js";
 import { go } from "../../app/router.js";
-
-const procList = cur => [...new Set([...PROCESSES, ...coffees().filter(x => !x.demo).map(x => x.process), cur || ""])];
 
 export function coffeeForm(c) {
   c = c || { form: "beans", roast: "", bought: dayOf(localStamp()) };
@@ -35,9 +34,9 @@ export function coffeeForm(c) {
   <div class="f"><div class="roast-top"><label for="c-roast">Roast</label><output id="c-roast-out" for="c-roast">${ROASTN[Math.max(0, ROASTV.indexOf(c.roast || ""))]}</output></div>
     <input class="roast" id="c-roast" name="roastIdx" type="range" min="0" max="5" step="1" value="${Math.max(0, ROASTV.indexOf(c.roast || ""))}" aria-valuetext="${ROASTN[Math.max(0, ROASTV.indexOf(c.roast || ""))]}">
     <div class="roast-ticks" aria-hidden="true"><span style="left:0">Unknown</span><span style="left:20%">Light</span><span style="left:60%">Medium</span><span style="left:100%">Dark</span></div></div>
-  <div class="grid2"><div class="f"><label for="c-process">Process</label><select id="c-process" name="process">${procList(c.process).map(p => `<option value="${esc(p)}" ${(c.process || "") === p ? "selected" : ""}>${esc(p || "Not sure")}</option>`).join("")}<option value="__custom">Custom…</option></select></div>
+  <div class="grid2">${processButton(c.process)}
     <div class="f"><label for="c-roastdate">Roast date</label><input id="c-roastdate" name="roastDate" type="date" value="${esc(c.roastDate)}"></div></div>
-  <div class="f" id="c-process-box" hidden><label for="c-process-custom">Custom process</label><input id="c-process-custom" name="processCustom" type="text" maxlength="40" placeholder="e.g. Yeast-inoculated natural" autocomplete="off"></div>
+  ${processChoices(c.process)}
   <label class="tick"><input type="checkbox" id="c-more" ${moreOn(c) ? "checked" : ""}><span>Show more details</span></label>
   <div id="c-more-box" ${moreOn(c) ? "" : "hidden"}>
     <div class="grid2"><div class="f"><label for="c-region">Region</label><input id="c-region" name="region" type="text" maxlength="60" placeholder="e.g. Pitalito, Huila" value="${esc(c.region)}" autocomplete="off"></div>
@@ -71,7 +70,7 @@ export function saveCoffee(f) {
   }
   const c = normCoffee({
     ...(old || {}), id: old ? old.id : newId(), name: fd.get("name"), roaster: fd.get("roaster"), origin: fd.get("origin"), form: fd.get("form"), roast: ROASTV[Number(fd.get("roastIdx")) || 0],
-    process: fd.get("process") === "__custom" ? fd.get("processCustom") : fd.get("process"), region: fd.get("region"), producer: fd.get("producer"), variety: fd.get("variety"), altitude: fd.get("altitude"), roastFor: fd.get("roastFor"), roasterNotes: fd.get("roasterNotes"), roastDate: fd.get("roastDate"), bought: fd.get("bought"), weight: fd.get("weight"), price: fd.get("price"), notes: fd.get("notes")
+    process: readProcess(), region: fd.get("region"), producer: fd.get("producer"), variety: fd.get("variety"), altitude: fd.get("altitude"), roastFor: fd.get("roastFor"), roasterNotes: fd.get("roasterNotes"), roastDate: fd.get("roastDate"), bought: fd.get("bought"), weight: fd.get("weight"), price: fd.get("price"), notes: fd.get("notes")
   });
   applyPhoto(old, c);
   state.coffees[c.id] = c;

@@ -246,7 +246,7 @@
    "name": "Cream Donut",
    "roaster": "DAK",
    "origin": "",
-   "process": "Anaerobic",
+   "process": "Natural + Decaf + Cinnamon co-ferment",
    "roast": "light",
    "form": "beans",
    "roastDate": "",
@@ -388,8 +388,8 @@
   "format": "beanbook",
   "version": 1,
   "app": "Beanbook",
-  "exportedAt": "2026-12-18T19:46:19.569Z",
-  "exportedAtLocal": "2026-12-18T20:46",
+  "exportedAt": "2026-12-18T20:19:52.557Z",
+  "exportedAtLocal": "2026-12-18T21:19",
   "coffees": [
    {
     "id": "cfull0000001",
@@ -442,7 +442,7 @@
     "name": "Cream Donut",
     "roaster": "DAK",
     "origin": "",
-    "process": "Anaerobic",
+    "process": "Natural + Decaf + Cinnamon co-ferment",
     "roast": "light",
     "form": "beans",
     "roastDate": "",

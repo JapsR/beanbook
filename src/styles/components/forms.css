@@ -351,3 +351,44 @@ input[type=range]::-moz-range-thumb {
     padding-right: 56px;
   }
 }
+
+/* A field that unfolds into choices; looks like a select. */
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+}
+
+.pick span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.pick::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  flex: none;
+}
+
+.pick[aria-expanded=true] {
+  border-color: var(--accent);
+}
+
+.pick[aria-expanded=true]::after {
+  margin-top: 4px;
+  rotate: 225deg;
+}

@@ -45,7 +45,7 @@ export function advBox(id, stages, ex) {
     sections.reverse();
   }
   return `<div class="adv-items" id="adv-items" data-sort>${sections.map(k => k === "stages" ? stagesSection(stages, id)
-    : section("options", `Advanced: ${m.name} options`, `<div class="opt-items" id="opt-items" data-sort>${opts.map(it => optItem(it, ex)).join("")}</div>`, id)).join("")}</div>
+    : section("options", `${m.name} options`, `<div class="opt-items" id="opt-items" data-sort>${opts.map(it => optItem(it, ex)).join("")}</div>`, id)).join("")}</div>
     ${sections.length + opts.length > 2 ? `<p class="hint">Hold a section or item and drag it to change the order. The order is kept for ${esc(m.name)}.</p>` : ""}`;
 }
 

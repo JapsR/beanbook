@@ -5,5 +5,5 @@ export const FLAVORS = ["Chocolate", "Cocoa", "Caramel", "Honey", "Brown sugar",
 
 export const ROASTV = ["", "light", "medium-light", "medium", "medium-dark", "dark"];
 export const ROASTN = ["Unknown", "Light", "Medium-light", "Medium", "Medium-dark", "Dark"];
-export const PROCESSES = ["", "Washed", "Natural", "Honey", "Anaerobic", "Wet-hulled", "Decaf", "Blend / unknown"];
+export const PROCESSES = ["Washed", "Natural", "Honey", "Anaerobic", "Wet-hulled", "Decaf", "Blend / unknown"];
 export const ORIGINS = ["Brazil", "Burundi", "Colombia", "Costa Rica", "DR Congo", "Ecuador", "El Salvador", "Ethiopia", "Guatemala", "Honduras", "India", "Indonesia", "Kenya", "Mexico", "Nicaragua", "Panama", "Peru", "Rwanda", "Tanzania", "Uganda", "Vietnam", "Yemen", "Blend"];

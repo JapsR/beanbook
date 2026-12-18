@@ -8,6 +8,7 @@ import { backupActions } from "../features/backup/backup-actions.js";
 import { badgeActions } from "../features/badges/badge-actions.js";
 import { brewActions } from "../features/brews/brew-actions.js";
 import { coffeeActions } from "../features/coffees/coffee-actions.js";
+import { processActions } from "../features/coffees/process-field.js";
 import { itemMenuActions } from "../features/item-menu/item-menu.js";
 import { photoActions } from "../features/photos/photo-actions.js";
 import { newsActions } from "../features/whats-new/whats-new.js";
@@ -16,7 +17,7 @@ import { fab, render } from "./render.js";
 import { go } from "./router.js";
 
 export const actions = {
-  ...coffeeActions, ...brewActions, ...photoActions, ...badgeActions, ...backupActions, ...itemMenuActions, ...newsActions,
+  ...coffeeActions, ...processActions, ...brewActions, ...photoActions, ...badgeActions, ...backupActions, ...itemMenuActions, ...newsActions,
   tab: id => go(id), open: id => go(id), "close-sheet": () => dismissSheet(), scrim: () => scrimTapped(), "discard-keep": () => keepEditing(), "discard-yes": () => discardSheet(),
   fab: () => {
     const d = fab.dataset.do;

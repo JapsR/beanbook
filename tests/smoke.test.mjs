@@ -81,6 +81,39 @@ test("add a coffee and a preparation, export, reload and import", async () => {
   assert.deepEqual(errors, []);
 });
 
+test("process: a mix, an own process, and editing keeps both", async () => {
+  const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.goto(url + "#coffees");
+  await page.click("#fab");
+  await page.fill("#c-name", "Mixed Bean");
+  const shown = () => page.innerText("#c-process"), pick = p => page.click(`#process-opts label:has([value="${p}"])`);
+  assert.equal(await shown(), "Not sure");
+  await page.click("#c-process");
+  await pick("Decaf");
+  await pick("Natural");
+  assert.equal(await shown(), "Natural + Decaf");
+  await page.click("#new-process-btn");
+  await page.fill("#new-process-name", "Koji");
+  await page.press("#new-process-name", "Enter");
+  assert.equal(await shown(), "Natural + Decaf + Koji");
+  await page.click("#coffee-form button[type=submit]");
+  if (await page.$(".sheet .won")) await page.click(".sheet [data-act=close-sheet]");
+  assert.match(await page.textContent(".facts"), /Natural \+ Decaf \+ Koji/);
+  await page.click("[data-act=edit-coffee]");
+  assert.equal(await shown(), "Natural + Decaf + Koji");
+  await page.click("#c-process");
+  assert.equal(await page.locator("#process-opts input:checked").count(), 3);
+  await pick("Natural");
+  await page.click("#new-process-btn");
+  await page.fill("#new-process-name", "washed");   // typed without pressing Add: picks the standard one
+  await page.click("#coffee-form button[type=submit]");
+  await page.waitForSelector("#coffee-form", { state: "detached" });
+  assert.match(await page.textContent(".facts"), /Decaf \+ Koji \+ Washed/);
+  assert.deepEqual(errors, []);
+});
+
 test("times: the colon key on a phone, typed colons and digits only", async () => {
   const page = await (await browser.newContext({ reducedMotion: "reduce", hasTouch: true, isMobile: true, viewport: { width: 360, height: 740 } })).newPage();
   const errors = [];

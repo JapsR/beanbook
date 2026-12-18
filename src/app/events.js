@@ -16,6 +16,7 @@ import { addFlavor, addMethod, methodChanged, saveBrew, updRatio } from "../feat
 import { timerVisible } from "../features/brews/brew-timer.js";
 import { stageEdited } from "../features/brews/stage-rows.js";
 import { saveCoffee } from "../features/coffees/coffee-form.js";
+import { processChanged } from "../features/coffees/process-field.js";
 import { coffeeList } from "../features/coffees/coffee-list-page.js";
 import { ITEM_MENU_TARGETS, openItemMenu } from "../features/item-menu/item-menu.js";
 import { closeEditor, crop, edDraw, edLayout, editor, openEditor } from "../features/photos/photo-editor.js";
@@ -100,12 +101,8 @@ export function bindEvents() {
       methodChanged(t.value);
     } else if (t.id === "adv-toggle") {
       $("#adv-wrap").hidden = !t.checked;
-    } else if (t.id === "c-process") {
-      const on = t.value === "__custom";
-      $("#c-process-box").hidden = !on;
-      if (on) {
-        $("#c-process-custom").focus();
-      }
+    } else if (t.name === "process") {
+      processChanged();
     } else if (t.id === "c-more") {
       $("#c-more-box").hidden = !t.checked;
     } else if (t.id === "photo-file" && t.files[0]) {
@@ -132,6 +129,8 @@ export function bindEvents() {
         addMethod();
       } else if (e.target.id === "new-flavor-name") {
         addFlavor();
+      } else if (e.target.id === "new-process-name") {
+        processChanged();
       }
     }
   });

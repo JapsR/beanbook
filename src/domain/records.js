@@ -19,7 +19,7 @@ export function normCoffee(o) {
   o = o || {};
   return keepExtra(o, {
     k: "coffee", id: okId(o.id) ? o.id : newId(), name: str(o.name, 80), roaster: str(o.roaster, 60), origin: str(o.origin, 60),
-    process: str(o.process, 40), roast: ROASTV.includes(o.roast) ? o.roast : "",
+    process: str(o.process, 100), roast: ROASTV.includes(o.roast) ? o.roast : "",
     form: o.form === "ground" ? "ground" : "beans", roastDate: /^\d{4}-\d\d-\d\d$/.test(o.roastDate || "") ? o.roastDate : "", bought: /^\d{4}-\d\d-\d\d$/.test(o.bought || "") ? o.bought : "",
     weight: num(o.weight, 1, 100000), price: num(o.price, 0, 100000), notes: str(o.notes, NOTES_MAX), photoId: okId(o.photoId) ? o.photoId : null,
     region: str(o.region, 60), producer: str(o.producer, 60), variety: str(o.variety, 60), altitude: num(o.altitude, 0, 5000),

@@ -5,6 +5,7 @@
 export const CHANGELOG = [
   {
     v: "1.6", date: "2026-12-18", items: [
+      "A coffee can have more than one **process**, such as Natural + Decaf.",
       "Pouring stages are now a compact table, so you see the whole recipe at once. Tap a stage to edit it.",
       "Stages can have a **duration**, and for the **Hario Switch** the position of the **valve** (open or closed).",
       "That replaces the separate Hario Switch options. What you filled in there before is kept and still shown on those preparations.",
