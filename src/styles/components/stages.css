@@ -1,0 +1,129 @@
+/* Pouring stages: a table with one line per stage; in the form every line unfolds into its fields. */
+.stages {
+  --stage-cols: 52px 52px 1fr;
+}
+
+.stages.has-valve {
+  --stage-cols: 52px 52px 1fr 70px;
+}
+
+.stage-line {
+  display: grid;
+  grid-template-columns: var(--stage-cols);
+  column-gap: 8px;
+  row-gap: 1px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-line i {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.stage-head {
+  padding: 4px 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.stage-line+.stage-line,.stage {
+  border-top: 1px solid var(--line);
+}
+
+.st-note {
+  grid-column: 1 / -1;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.valve {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1.5px solid var(--muted);
+}
+
+.valve.closed {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+/* in the form: room for the grip on the left and the arrow on the right */
+.editing > .stage-head {
+  padding-left: 24px;
+  padding-right: 22px;
+}
+
+.stage > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.stage > summary::-webkit-details-marker {
+  display: none;
+}
+
+.stage > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: -4px 3px 0 4px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  flex: none;
+}
+
+.stage[open] > summary::after {
+  margin-top: 4px;
+  rotate: 225deg;
+}
+
+.stage-edit {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.stage-edit .grid3 {
+  gap: 8px;
+}
+
+.stage-edit > .btn {
+  align-self: flex-start;
+}
+
+.stage-edit .f input[type=text] {
+  padding: 0 10px;
+}
+
+.stage-edit .f .dur input[type=text] {
+  padding: 0 4px 0 8px;
+}
+
+.stage-edit .dur-colon {
+  right: 3px;
+  width: 28px;
+}

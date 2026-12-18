@@ -17,8 +17,9 @@ import { FLAVORS } from "../../domain/vocabulary.js";
 import { brewsOf, state } from "../../data/state.js";
 import { Store, saveMeta } from "../../data/storage.js";
 import { checkBadges } from "../badges/badge-progress.js";
-import { advBox, advMethodChanged, readAdvanced, stagesOnScreen } from "./brew-advanced-fields.js";
+import { advBox, advMethodChanged, readAdvanced } from "./brew-advanced-fields.js";
 import { pauseTimer, resetTimer, timerBox, timerMethodChanged } from "./brew-timer.js";
+import { stagesOnScreen } from "./stage-rows.js";
 import { applyPhoto, photoField, setFormPhotos } from "../photos/photo-field.js";
 import { render } from "../../app/render.js";
 import { go } from "../../app/router.js";
@@ -166,7 +167,7 @@ export function saveBrew(f) {
   const adv = readAdvanced(fd, fd.get("method"), old);
   const b = normBrew({
     ...(old || {}), id: old ? old.id : newId(), coffeeId: cid, method: fd.get("method"), date: fd.get("date"), dose: fd.get("dose"), water: fd.get("water"), temp: fd.get("temp"),
-    time: fd.get("time"), grind: fd.get("grind"), stages: methodById(fd.get("method")).pour ? stagesOnScreen() : [],
+    time: fd.get("time"), grind: fd.get("grind"), stages: methodById(fd.get("method")).pour ? stagesOnScreen().map(s => methodById(fd.get("method")).valve ? s : { ...s, valve: "" }) : [],
     extra: adv.extra, rating: Number(fd.get("rating")) || null, flavors: fd.getAll("flavors"), notes: fd.get("notes")
   });
   applyPhoto(old, b);

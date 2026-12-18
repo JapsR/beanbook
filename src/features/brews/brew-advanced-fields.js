@@ -10,15 +10,9 @@ import { icon } from "../../ui/icons.js";
 import { ADV, advItems, methodById, retiredExtra } from "../../domain/brew-methods.js";
 import { state } from "../../data/state.js";
 import { saveMeta } from "../../data/storage.js";
+import { stageEditor, stagesOnScreen } from "./stage-rows.js";
 
-let stageN = 0;
 const grip = `<span class="grip" aria-hidden="true">${icon("grip", 18)}</span>`;
-
-export const stageRow = x => {
-  const n = ++stageN;
-  x = x || {};
-  return `<div class="stage sortable">${grip}${durationField(`id="st-t-${n}" name="st-t" maxlength="8" placeholder="0:45" aria-label="Start time" value="${esc(x.t)}"`)}${durationField(`id="st-d-${n}" name="st-d" maxlength="8" placeholder="0:30" aria-label="Duration" value="${esc(x.dur)}"`)}<input id="st-g-${n}" name="st-g" type="text" ${fieldType("decimal")} placeholder="g" aria-label="Pour to grams" value="${x.g ?? ""}"><input id="st-n-${n}" name="st-n" type="text" maxlength="40" placeholder="Note: bloom, swirl…" aria-label="Stage note" value="${esc(x.note)}"><button class="ib" type="button" data-act="stage-del" aria-label="Remove stage">${icon("close", 18)}</button></div>`;
-};
 
 /* The order the user last left this method's items in. */
 export const savedAdvOrder = id => ((state.meta.advOrder || {})[methodById(id).id]);
@@ -34,10 +28,9 @@ const closedAdv = id => ((state.meta.advClosed || {})[methodById(id).id]) || [];
 
 const section = (key, title, body, id) => `<details class="adv sortable" data-key="${key}" ${closedAdv(id).includes(key) ? "" : "open"}><summary>${grip}<span>${esc(title)}</span></summary><div class="adv-body">${body}</div></details>`;
 
-const stagesSection = (stages, id) => section("stages", "Advanced: pouring stages", `<div class="stage hd"><span></span><span>Start</span><span>Duration</span><span>Pour to</span></div>
-  <div class="stage-list" id="stage-list" data-sort>${stages.map(stageRow).join("")}</div>
+const stagesSection = (stages, id) => section("stages", "Advanced: pouring stages", `${stageEditor(stages, methodById(id))}
   <div class="row-btns"><button class="btn small" type="button" data-act="stage-add">${icon("plus", 18)}Add stage</button><button class="btn small ghost" type="button" data-act="stage-preset">Bloom + 2 pours</button></div>
-  <p class="hint">When each stage starts, how long it lasts and the total grams on the scale when it ends. Fill in only what you need.</p>`, id);
+  <p class="hint">Tap a stage to edit it. Pour to is the total on the scale when the stage ends.</p>`, id);
 
 const optItem = (it, ex) => `<div class="opt-item sortable" data-key="${esc(it.key)}">${grip}${optField(it.def, ex)}</div>`;
 
@@ -55,12 +48,6 @@ export function advBox(id, stages, ex) {
     : section("options", `Advanced: ${m.name} options`, `<div class="opt-items" id="opt-items" data-sort>${opts.map(it => optItem(it, ex)).join("")}</div>`, id)).join("")}</div>
     ${sections.length + opts.length > 2 ? `<p class="hint">Hold a section or item and drag it to change the order. The order is kept for ${esc(m.name)}.</p>` : ""}`;
 }
-
-/* The stage rows as they are on screen now (kept when switching methods). */
-export const stagesOnScreen = () => [...document.querySelectorAll("#stage-list .stage")].map(r => {
-  const v = name => r.querySelector(`[name=${name}]`).value;
-  return { t: v("st-t"), dur: v("st-d"), g: v("st-g"), note: v("st-n") };
-});
 
 /* What the advanced items hold: the options, plus the retired ones this preparation (`old`) already had, and
    the order of the items. */

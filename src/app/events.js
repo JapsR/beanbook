@@ -14,6 +14,7 @@ import { bindLongPress } from "../ui/long-press.js";
 import { readImport } from "../features/backup/import-data.js";
 import { addFlavor, addMethod, methodChanged, saveBrew, updRatio } from "../features/brews/brew-form.js";
 import { timerVisible } from "../features/brews/brew-timer.js";
+import { stageEdited } from "../features/brews/stage-rows.js";
 import { saveCoffee } from "../features/coffees/coffee-form.js";
 import { coffeeList } from "../features/coffees/coffee-list-page.js";
 import { ITEM_MENU_TARGETS, openItemMenu } from "../features/item-menu/item-menu.js";
@@ -72,6 +73,7 @@ export function bindEvents() {
     if (t.dataset && t.dataset.field) {
       typeField(t);
     }
+    stageEdited(t);
     if (t.id === "q") {
       ui.q = t.value;
       $("#coffee-list").innerHTML = coffeeList();
@@ -136,6 +138,7 @@ export function bindEvents() {
   document.addEventListener("focusout", e => {
     if (e.target.dataset && e.target.dataset.field) {
       finishField(e.target);
+      stageEdited(e.target);
     }
   });
   document.addEventListener("visibilitychange", timerVisible);

@@ -26,7 +26,7 @@ export const METHODS = [
     id: "chemex", name: "Chemex", ab: "CX", c: "#0FA3B1", dose: 30, water: 500, temp: 94, time: "4:15", pour: true
   },
   {
-    id: "switch", name: "Hario Switch", ab: "SW", c: "#8D5A3B", dose: 15, water: 240, temp: 94, time: "3:00", pour: true
+    id: "switch", name: "Hario Switch", ab: "SW", c: "#8D5A3B", dose: 15, water: 240, temp: 94, time: "3:00", pour: true, valve: true
   },
   {
     id: "batch", name: "Filter machine", ab: "FM", c: "#5B6B8C", dose: 60, water: 1000, temp: null, time: "", timer: false
@@ -41,6 +41,9 @@ export const METHODS = [
     id: "other", name: "Other", ab: "··", c: "#8A93A3", dose: null, water: null, temp: null, time: "", timer: false
   }
 ];
+
+/* Valve positions of a pouring stage, for methods with valve:true (the Hario Switch). */
+export const VALVE = { open: "Open", closed: "Closed" };
 
 export const MCOLORS = ["#C2187A", "#0B8A6B", "#B4530A", "#4457D6", "#8E3FBF", "#00838F", "#A33B2A", "#5A7D0C"];
 export const customs = () => state.meta.methods || [];
@@ -124,8 +127,15 @@ export function normExtra(method, e) {
   return out;
 }
 
-/* Pouring stages: start time, grams on the scale, note and (since 1.6, only when filled in) how long it lasts. */
+/* Pouring stages: start time, grams on the scale, note and (since 1.6, only when filled in) how long it lasts
+   and the position of the valve. */
 export const normStages = l => Array.isArray(l) ? l.slice(0, 12).map(x => {
   const s = { t: str(x && x.t, 8), g: num(x && x.g, 0, 50000), note: str(x && x.note, 40) }, dur = str(x && x.dur, 8);
-  return dur ? { ...s, dur } : s;
-}).filter(x => x.t || x.g != null || x.note || x.dur) : [];
+  if (dur) {
+    s.dur = dur;
+  }
+  if (x && Object.hasOwn(VALVE, x.valve)) {
+    s.valve = x.valve;
+  }
+  return s;
+}).filter(x => x.t || x.g != null || x.note || x.dur || x.valve) : [];

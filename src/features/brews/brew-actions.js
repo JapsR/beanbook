@@ -8,9 +8,9 @@ import { closeSheet, confirmSheet, openSheet, sheetHeader } from "../../ui/sheet
 import { toast } from "../../ui/toast.js";
 import { delBrew } from "../../data/mutations.js";
 import { coffees, state } from "../../data/state.js";
-import { stageRow } from "./brew-advanced-fields.js";
 import { addFlavor, addMethod, brewForm } from "./brew-form.js";
 import { clearTimer, markPour, toggleTimer } from "./brew-timer.js";
+import { addStage, setStages } from "./stage-rows.js";
 import { checkBadges } from "../badges/badge-progress.js";
 import { render } from "../../app/render.js";
 import { go, route } from "../../app/router.js";
@@ -54,11 +54,7 @@ export const brewActions = {
   },
   "add-flavor": () => addFlavor(),
   "timer-toggle": () => toggleTimer(), "timer-reset": () => clearTimer(), "timer-pour": () => markPour(),
-  "stage-add": () => {
-    $("#stage-list").insertAdjacentHTML("beforeend", stageRow());
-    const l = $("#stage-list").lastElementChild;
-    l && l.querySelector("input").focus();
-  },
+  "stage-add": () => addStage({}, true),
   "stage-del": (id, el) => el.closest(".stage").remove(),
   "stage-preset": () => {
     const f = $("#brew-form"), d = num(f.dose.value, 0.1, 5000), w = num(f.water.value, 1, 50000);
@@ -67,6 +63,6 @@ export const brewActions = {
       return;
     }
     const bloom = Math.round(Math.min(w * .25, d ? d * 3 : w * .15));
-    $("#stage-list").innerHTML = [{ t: "0:00", g: bloom, note: "Bloom" }, { t: "0:45", g: Math.round(w * .6), note: "" }, { t: "1:30", g: Math.round(w), note: "" }].map(stageRow).join("");
+    setStages([{ t: "0:00", g: bloom, note: "Bloom" }, { t: "0:45", g: Math.round(w * .6), note: "" }, { t: "1:30", g: Math.round(w), note: "" }]);
   }
 };

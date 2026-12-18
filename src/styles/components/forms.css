@@ -351,12 +351,3 @@ input[type=range]::-moz-range-thumb {
     padding-right: 56px;
   }
 }
-
-.stage .dur-colon {
-  right: 3px;
-  width: 30px;
-}
-
-.stage .dur input {
-  padding: 0 4px 0 8px;
-}

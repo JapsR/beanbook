@@ -11,7 +11,7 @@ import { $, esc } from "../../core/dom.js";
 import { durationField, formatDuration } from "../../ui/field-types.js";
 import { icon } from "../../ui/icons.js";
 import { hasTimer, methodById } from "../../domain/brew-methods.js";
-import { stageRow } from "./brew-advanced-fields.js";
+import { addStage } from "./stage-rows.js";
 
 const timer = { startedAt: 0, elapsed: 0, tick: 0, pours: 0, lock: null };
 
@@ -79,7 +79,7 @@ export function markPour() {
   if (!timer.pours) {
     list.innerHTML = "";   // the template stages make way for what is actually poured
   }
-  list.insertAdjacentHTML("beforeend", stageRow({ t: formatDuration(timerSeconds()) }));
+  addStage({ t: formatDuration(timerSeconds()) });
   timer.pours++;
   drawTimer();
 }

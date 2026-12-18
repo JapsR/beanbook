@@ -166,12 +166,22 @@ test("Hario Switch: stage durations, retired options kept, old custom Switch fol
   const st = page.locator("#stage-list .stage >> nth=0");
   await st.locator("[name=st-t]").fill("0:45");
   await st.locator("[name=st-d]").fill("2:00");
+  await st.locator("[name=st-g]").fill("240");
+  await st.locator("label:has([value=closed])").click();
   await st.locator("[name=st-n]").fill("infusion");
+  const line = async l => (await l.innerText()).split(/\s*\n\s*/).filter(Boolean).join("|");
+  assert.equal(await line(st.locator(".stage-line")), "0:45|2:00|240 g|Closed|infusion", "the line follows the fields");
+  // one stage is open at a time; a new one opens ready to type
+  await page.click("[data-act=stage-add]");
+  assert.deepEqual(await page.$$eval("#stage-list .stage", l => l.map(d => d.open)), [false, true]);
+  await page.click("#stage-list .stage:last-child [data-act=stage-del]");
   await page.click("[data-key=stages] > summary");
   assert.equal(await page.$eval("[data-key=stages]", d => d.open), false, "sections can be collapsed");
   await page.click("#brew-form button[type=submit]");
   await page.waitForSelector("#brew-form", { state: "detached" });
-  for (const s of [...kept, "0:45for 2:00 · infusion"]) assert.ok((await shown()).includes(s), s);
+  for (const s of kept) assert.ok((await shown()).includes(s), s);
+  const saved = page.locator("#view .stage-line:not(.stage-head)");
+  assert.equal(await line(saved), "0:45|2:00|240 g|Closed|infusion");
 
   // brewing it again copies the stages with their duration, not the retired options
   await page.click("[data-act=again]");
@@ -184,8 +194,9 @@ test("Hario Switch: stage durations, retired options kept, old custom Switch fol
   await page.click("#brew-form button[type=submit]");
   if (await page.$(".sheet .won")) await page.click(".sheet [data-act=close-sheet]");
   await page.click(".preps .card >> nth=0");
-  assert.ok((await shown()).includes("0:45for 2:00 · infusion"));
-  assert.ok(!(await shown()).includes("valve"), "retired options are not copied");
+  await shown();
+  assert.equal(await line(saved), "0:45|2:00|240 g|Closed|infusion", "the valve survives trying another method");
+  assert.ok(!/valve (open|closed)/.test(await shown()), "retired options are not copied");
 
   // advanced options can be dragged (mouse: the grip drags at once), live, and the order is remembered
   await page.click("[data-act=again]");

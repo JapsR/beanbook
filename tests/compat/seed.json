@@ -140,6 +140,22 @@
    "date": "2026-12-14T08:00",
    "dose": 15,
    "water": 240,
+   "stages": [
+    {
+     "t": "0:00",
+     "g": 60,
+     "note": "",
+     "dur": "0:45",
+     "valve": "open"
+    },
+    {
+     "t": "0:45",
+     "g": 240,
+     "note": "stir",
+     "dur": "2:00",
+     "valve": "closed"
+    }
+   ],
    "extra": {
     "infMl": 140,
     "infTime": "2:30",

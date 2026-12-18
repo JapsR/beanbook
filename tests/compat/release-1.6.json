@@ -150,7 +150,22 @@
    "grind": "",
    "rating": null,
    "flavors": [],
-   "stages": [],
+   "stages": [
+    {
+     "t": "0:00",
+     "g": 60,
+     "note": "",
+     "dur": "0:45",
+     "valve": "open"
+    },
+    {
+     "t": "0:45",
+     "g": 240,
+     "note": "stir",
+     "dur": "2:00",
+     "valve": "closed"
+    }
+   ],
    "extra": {
     "infMl": 140,
     "infTime": "2:30",
@@ -373,8 +388,8 @@
   "format": "beanbook",
   "version": 1,
   "app": "Beanbook",
-  "exportedAt": "2026-12-18T19:35:58.353Z",
-  "exportedAtLocal": "2026-12-18T20:35",
+  "exportedAt": "2026-12-18T19:46:19.569Z",
+  "exportedAtLocal": "2026-12-18T20:46",
   "coffees": [
    {
     "id": "cfull0000001",
@@ -529,7 +544,22 @@
     "grind": "",
     "rating": null,
     "flavors": [],
-    "stages": [],
+    "stages": [
+     {
+      "t": "0:00",
+      "g": 60,
+      "note": "",
+      "dur": "0:45",
+      "valve": "open"
+     },
+     {
+      "t": "0:45",
+      "g": 240,
+      "note": "stir",
+      "dur": "2:00",
+      "valve": "closed"
+     }
+    ],
     "extra": {
      "infMl": 140,
      "infTime": "2:30",
