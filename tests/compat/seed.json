@@ -90,7 +90,8 @@
     {
      "t": "0:00",
      "g": 50,
-     "note": "bloom"
+     "note": "bloom",
+     "dur": "0:30"
     },
     {
      "t": "0:45",
@@ -131,6 +132,20 @@
     }
    ],
    "extra": {}
+  },
+  {
+   "id": "bswitchopt01",
+   "coffeeId": "cfull0000001",
+   "method": "switch",
+   "date": "2026-12-14T08:00",
+   "dose": 15,
+   "water": 240,
+   "extra": {
+    "infMl": 140,
+    "infTime": "2:30",
+    "pourMl": 100,
+    "order": "Pour-over"
+   }
   },
   {
    "id": "bkalita00001",

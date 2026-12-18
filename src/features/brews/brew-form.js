@@ -11,13 +11,13 @@ import { fieldType } from "../../ui/field-types.js";
 import { icon } from "../../ui/icons.js";
 import { closeSheet, guardSheet, openSheet, sheetHeader } from "../../ui/sheet.js";
 import { toast } from "../../ui/toast.js";
-import { ADV, MCOLORS, allMethods, customs, isSwitchName, methodById, normMethod } from "../../domain/brew-methods.js";
+import { ADV, MCOLORS, allMethods, customs, isSwitchName, methodById, normMethod, retiredExtra } from "../../domain/brew-methods.js";
 import { NOTES_MAX, brewPhotoIds, normBrew } from "../../domain/records.js";
 import { FLAVORS } from "../../domain/vocabulary.js";
 import { brewsOf, state } from "../../data/state.js";
 import { Store, saveMeta } from "../../data/storage.js";
 import { checkBadges } from "../badges/badge-progress.js";
-import { advBox, advMethodChanged, readAdvanced } from "./brew-advanced-fields.js";
+import { advBox, advMethodChanged, readAdvanced, stagesOnScreen } from "./brew-advanced-fields.js";
 import { pauseTimer, resetTimer, timerBox, timerMethodChanged } from "./brew-timer.js";
 import { applyPhoto, photoField, setFormPhotos } from "../photos/photo-field.js";
 import { render } from "../../app/render.js";
@@ -37,7 +37,7 @@ export function brewForm(coffeeId, b, copy) {
     const src = b || last;
     const m = src ? methodById(src.method) : methodById(c.form === "ground" ? "batch" : "v60");
     v = src ? {
-      method: src.method, dose: src.dose, water: src.water, temp: src.temp, time: src.time, grind: src.grind, flavors: [], stages: (src.stages || []).map(x => ({ ...x })), extra: { ...(src.extra || {}) }
+      method: src.method, dose: src.dose, water: src.water, temp: src.temp, time: src.time, grind: src.grind, flavors: [], stages: (src.stages || []).map(x => ({ ...x })), extra: retiredExtra(src.method, src.extra, false)
     } : {
       method: m.id, dose: m.dose, water: m.water, temp: m.temp, time: m.time, grind: "", flavors: [], stages: [], extra: {}
     };
@@ -60,7 +60,7 @@ export function brewForm(coffeeId, b, copy) {
   <div class="f"><label for="b-grind">Grind setting</label><input id="b-grind" name="grind" type="text" maxlength="40" placeholder="${c.form === "ground" ? "Pre-ground" : "e.g. 22 clicks"}" value="${esc(v.grind)}"></div>
   ${timerBox(v.time, v.method)}
   ${(() => {
-    const m = methodById(v.method), has = m.pour || ADV[m.id], on = (m.pour && (v.stages || []).length) || Object.keys(v.extra || {}).length;
+    const m = methodById(v.method), has = m.pour || ADV[m.id], on = (m.pour && (v.stages || []).length) || Object.keys(retiredExtra(v.method, v.extra, false)).length;
     return `<label class="tick" id="adv-tick" ${has ? "" : "hidden"}><input type="checkbox" id="adv-toggle" ${on ? "checked" : ""}><span>Show advanced options</span></label><div id="adv-wrap" ${has && on ? "" : "hidden"}>`;
   })()}
   <div id="adv-box">${advBox(v.method, v.stages || [], v.extra || {})}</div></div>
@@ -163,10 +163,10 @@ export function saveBrew(f) {
   if (!state.coffees[cid]) {
     return;
   }
-  const adv = readAdvanced(fd, fd.get("method"));
+  const adv = readAdvanced(fd, fd.get("method"), old);
   const b = normBrew({
     ...(old || {}), id: old ? old.id : newId(), coffeeId: cid, method: fd.get("method"), date: fd.get("date"), dose: fd.get("dose"), water: fd.get("water"), temp: fd.get("temp"),
-    time: fd.get("time"), grind: fd.get("grind"), stages: methodById(fd.get("method")).pour ? fd.getAll("st-t").map((t, i) => ({ t, g: fd.getAll("st-g")[i], note: fd.getAll("st-n")[i] })) : [],
+    time: fd.get("time"), grind: fd.get("grind"), stages: methodById(fd.get("method")).pour ? stagesOnScreen() : [],
     extra: adv.extra, rating: Number(fd.get("rating")) || null, flavors: fd.getAll("flavors"), notes: fd.get("notes")
   });
   applyPhoto(old, b);

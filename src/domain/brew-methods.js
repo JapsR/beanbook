@@ -66,46 +66,35 @@ export function normMethod(o) {
 }
 
 /* Extra options per method; pouring stages are separate and only for methods with pour:true.
-   Under "Show advanced options" every option is an item the user can drag into the order they like (see advItems).
-   Options with the same `step` form one item, titled `stepL`, with `sl` as the shorter field label inside it.
-   An option with `byOrder` is not a field: it records which of its `o` steps the user put first. */
+   Under "Show advanced options" every option is an item the user can drag into the order they like (see advItems). */
 export const ADV = {
   espresso: [{ k: "preinf", l: "Pre-infusion (s)", t: "num", max: 120 }, { k: "bar", l: "Pressure (bar)", t: "num", max: 20 }],
   aeropress: [{ k: "pos", l: "Position", t: "seg", o: ["Standard", "Inverted"] }, { k: "steep", l: "Steep before pressing", t: "dur", ph: "1:30" }],
   coldbrew: [{ k: "hours", l: "Steep time (hours)", t: "num", max: 200 }, { k: "where", l: "Steeped in", t: "seg", o: ["Fridge", "Room temp"] }],
-  switch: [{ k: "infMl", l: "Infusion, valve closed (ml)", sl: "Water (ml)", t: "num", max: 5000, step: "Infusion", stepL: "Infusion · valve closed" },
-    { k: "infTime", l: "Infusion time", sl: "Time", t: "dur", ph: "2:00", step: "Infusion" },
-    { k: "pourMl", l: "Pour-over, valve open (ml)", sl: "Water (ml)", t: "num", max: 5000, step: "Pour-over", stepL: "Pour-over · valve open" },
-    { k: "order", l: "Which comes first", t: "seg", o: ["Infusion", "Pour-over"], byOrder: true }],
   moka: [{ k: "start", l: "Water in the base", t: "seg", o: ["Cold", "Pre-heated"] }]
 };
 
+/* Options that are no longer offered in the form. Values entered with an earlier release are kept, stay in the
+   export and are still shown on the preparation's page. Never remove an entry: that would drop people's data. */
+export const RETIRED = {
+  switch: [{ k: "infMl", l: "Infusion, valve closed (ml)", t: "num", max: 5000 }, { k: "infTime", l: "Infusion time", t: "dur" },
+    { k: "pourMl", l: "Pour-over, valve open (ml)", t: "num", max: 5000 }, { k: "order", l: "Which comes first", t: "seg", o: ["Infusion", "Pour-over"] }]   // 1.4 – 1.5
+};
+
+/* The part of a preparation's options that is retired, or (with keep = false) the part that is not. */
+export const retiredExtra = (method, extra, keep = true) => Object.fromEntries(Object.entries(extra || {}).filter(([k]) => (RETIRED[method] || []).some(d => d.k === k) === keep));
+
 /**
- * The advanced items of a method, in the order to show them: its pouring stages (key "stages") and its options,
- * grouped by step. `saved` is the order the user last left them in for this method (keys); items it does not
- * name follow in their default order. `extra` (one preparation's options) wins for steps it puts in order.
+ * The advanced items of a method, in the order to show them: its pouring stages (key "stages") and its options.
+ * `saved` is the order the user last left them in for this method (keys); items it does not name follow in
+ * their default order.
  */
-export function advItems(id, saved, extra) {
-  const m = methodById(id), defs = ADV[m.id] || [], items = m.pour ? [{ key: "stages", title: "Pouring stages", defs: [] }] : [];
-  defs.filter(d => !d.byOrder).forEach(d => {
-    const key = d.step ? "step-" + d.step : d.k, it = items.find(i => i.key === key);
-    if (it) {
-      it.defs.push(d);
-    } else {
-      items.push({ key, step: d.step, title: d.step ? d.stepL : d.l, defs: [d] });
-    }
-  });
+export function advItems(id, saved) {
+  const m = methodById(id), items = m.pour ? [{ key: "stages" }] : [];
+  (ADV[m.id] || []).forEach(d => items.push({ key: d.k, def: d }));
   const rank = Array.isArray(saved) ? saved : [];
   const at = it => rank.includes(it.key) ? rank.indexOf(it.key) : rank.length + items.indexOf(it);
-  const out = [...items].sort((a, b) => at(a) - at(b));
-  defs.filter(d => d.byOrder && extra && d.o.includes(extra[d.k])).forEach(d => {
-    const steps = out.filter(i => d.o.includes(i.step)), first = steps.find(i => i.step === extra[d.k]);
-    if (first && steps[0] !== first) {
-      out.splice(out.indexOf(first), 1);
-      out.splice(out.indexOf(steps[0]), 0, first);
-    }
-  });
-  return out;
+  return [...items].sort((a, b) => at(a) - at(b));
 }
 
 export function normExtra(method, e) {
@@ -114,7 +103,7 @@ export function normExtra(method, e) {
   if (methodById(method).id !== method) {
     return keepExtra(e, {});
   } /* a method this version does not know: keep its options untouched */
-  (ADV[methodById(method).id] || []).forEach(d => {
+  [...(ADV[method] || []), ...(RETIRED[method] || [])].forEach(d => {
     const v = e[d.k];
     if (d.t === "num") {
       const n = num(v, 0, d.max);
@@ -135,4 +124,8 @@ export function normExtra(method, e) {
   return out;
 }
 
-export const normStages = l => Array.isArray(l) ? l.slice(0, 12).map(x => ({ t: str(x && x.t, 8), g: num(x && x.g, 0, 50000), note: str(x && x.note, 40) })).filter(x => x.t || x.g != null || x.note) : [];
+/* Pouring stages: start time, grams on the scale, note and (since 1.6, only when filled in) how long it lasts. */
+export const normStages = l => Array.isArray(l) ? l.slice(0, 12).map(x => {
+  const s = { t: str(x && x.t, 8), g: num(x && x.g, 0, 50000), note: str(x && x.note, 40) }, dur = str(x && x.dur, 8);
+  return dur ? { ...s, dur } : s;
+}).filter(x => x.t || x.g != null || x.note || x.dur) : [];

@@ -16,9 +16,9 @@ keeps your data on your own device.
   producer, variety, altitude and the roaster's tasting notes sit behind "Show more details". Mark
   a bag finished when it is empty.
 - **Log each preparation.** Pick a brew method (espresso, pour-over, AeroPress, French press, moka
-  pot, Chemex and more, or add your own such as a Hario Switch). Enter dose, water, temperature,
+  pot, Chemex, Hario Switch and more, or add your own). Enter dose, water, temperature,
   brew time and grind. The brew ratio is worked out for you, and "Brew again" copies a recipe.
-- **Use advanced options when you want them.** Pouring stages for pour-over methods and settings per
+- **Use advanced options when you want them.** Pouring stages (start, duration, grams) for pour-over methods and settings per
   method (pre-infusion and pressure for espresso, inverted AeroPress, cold brew steep time). They are
   hidden until you tick "Show advanced options".
 - **Rate and describe every cup.** Rate from 0 to 5 in quarter steps, pick tasting notes (berry,

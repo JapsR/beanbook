@@ -97,7 +97,7 @@ test("times: the colon key on a phone, typed colons and digits only", async () =
   if (!(await page.isChecked("#adv-toggle"))) await page.tap("label:has(#adv-toggle)");
   await page.tap("[data-act=stage-add]");
 
-  for (const sel of ["#b-time", "#stage-list .stage:last-child [name=st-t]", "#ex-infTime"]) {
+  for (const sel of ["#b-time", "#stage-list .stage:last-child [name=st-t]", "#stage-list .stage:last-child [name=st-d]"]) {
     const key = page.locator(sel).locator("xpath=../button");
     assert.equal(await key.isVisible(), false, "no key until the field is used");
     // "|" taps the colon key, everything else is typed
@@ -122,7 +122,7 @@ test("times: the colon key on a phone, typed colons and digits only", async () =
   assert.deepEqual(errors, []);
 });
 
-test("Hario Switch: pour-over and infusion split, old custom Switch folded in, What's new after an update", async () => {
+test("Hario Switch: stage durations, retired options kept, old custom Switch folded in, What's new after an update", async () => {
   const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -146,43 +146,65 @@ test("Hario Switch: pour-over and infusion split, old custom Switch folded in, W
   assert.match(await page.textContent(".card .t"), /^Hario Switch$/);
   assert.match(await page.textContent("main, body"), /bloom/);
 
-  // a new Switch preparation with the split
+  // Switch options entered with 1.4 or 1.5: shown, kept on editing, not offered or copied to a new preparation
+  old.coffees = [{ id: "cswitch00001", name: "Options Bean", roaster: "R", form: "beans" }];
+  old.brews = [{ id: "bswitch00001", coffeeId: "cswitch00001", method: "switch", date: "2026-12-14T08:00", dose: 15, water: 240, extra: { infMl: 140, infTime: "2:30", pourMl: 100, order: "Pour-over" } }];
+  old.methods = [];
+  await writeFile(file, JSON.stringify(old));
   await page.click("[data-act=open]");
-  await page.click("#fab");
-  await page.click("label:has(#m-switch)");
-  assert.equal(await page.locator("#method-opts .opt:has-text('Switch')").count(), 1, "one Switch method");
+  await page.evaluate(() => { location.hash = "data"; });
+  await page.setInputFiles("#import-file", file);
+  await page.click("[data-act=import-merge]");
+  await page.evaluate(() => { location.hash = "brew-bswitch00001"; });
+  const kept = ["Pour-over, valve open (ml)100", "Infusion, valve closed (ml)140", "Infusion time2:30", "Which comes firstPour-over"];
+  const shown = async () => { await page.waitForSelector(".big-score"); return page.textContent("#view"); };
+  for (const s of kept) assert.ok((await shown()).includes(s), s);
+  await page.click("[data-act=edit-brew]");
+  assert.equal(await page.locator("#opt-items, [name^=ex-]").count(), 0, "no Switch options in the form");
   if (!(await page.isChecked("#adv-toggle"))) await page.click("label:has(#adv-toggle)");
-  await page.fill("#ex-pourMl", "100");
-  await page.fill("#ex-infMl", "140");
-  await page.fill("#ex-infTime", "2:30");
-  // put Pour-over first by dragging its grip above Infusion (mouse: the grip drags at once); the list reorders live
-  const keys = () => page.$$eval("#adv-items .sortable[data-key]", l => l.map(e => e.dataset.key));
-  assert.deepEqual(await keys(), ["stages", "options", "step-Infusion", "step-Pour-over"]);
-  const g = await page.locator("[data-key='step-Pour-over'] .opt-head .grip").boundingBox();
-  const top = await page.locator("[data-key='step-Infusion']").boundingBox();
-  await page.mouse.move(g.x + 9, g.y + 20);
-  await page.mouse.down();
-  for (let i = 1; i <= 10; i++) await page.mouse.move(g.x + 9, g.y + 20 + (top.y + 5 - g.y - 20) * i / 10);
-  assert.deepEqual(await keys(), ["stages", "options", "step-Pour-over", "step-Infusion"], "the list reorders while dragging");
-  // the section header still opens and closes after a drag
-  await page.mouse.up();
+  await page.click("[data-act=stage-add]");
+  const st = page.locator("#stage-list .stage >> nth=0");
+  await st.locator("[name=st-t]").fill("0:45");
+  await st.locator("[name=st-d]").fill("2:00");
+  await st.locator("[name=st-n]").fill("infusion");
   await page.click("[data-key=stages] > summary");
   assert.equal(await page.$eval("[data-key=stages]", d => d.open), false, "sections can be collapsed");
   await page.click("#brew-form button[type=submit]");
+  await page.waitForSelector("#brew-form", { state: "detached" });
+  for (const s of [...kept, "0:45for 2:00 · infusion"]) assert.ok((await shown()).includes(s), s);
+
+  // brewing it again copies the stages with their duration, not the retired options
+  await page.click("[data-act=again]");
+  assert.equal(await page.$eval("[data-key=stages]", d => d.open), false, "collapsed section remembered");
+  assert.equal(await page.inputValue("[name=st-d]"), "2:00");
+  // switching method keeps the stage rows
+  await page.click("label:has(#m-v60)");
+  assert.equal(await page.inputValue("[name=st-d]"), "2:00");
+  await page.click("label:has(#m-switch)");
+  await page.click("#brew-form button[type=submit]");
   if (await page.$(".sheet .won")) await page.click(".sheet [data-act=close-sheet]");
   await page.click(".preps .card >> nth=0");
-  const detail = await page.textContent("body");
-  // the next Switch preparation keeps the order and the collapsed section
-  await page.goBack();
+  assert.ok((await shown()).includes("0:45for 2:00 · infusion"));
+  assert.ok(!(await shown()).includes("valve"), "retired options are not copied");
+
+  // advanced options can be dragged (mouse: the grip drags at once), live, and the order is remembered
+  await page.click("[data-act=again]");
+  await page.click("label:has(#m-espresso)");
+  const keys = () => page.$$eval("#adv-items .sortable[data-key]", l => l.map(e => e.dataset.key));
+  assert.deepEqual(await keys(), ["options", "preinf", "bar"]);
+  await page.locator("#adv-items").evaluate(el => el.scrollIntoView({ block: "center" }));
+  const g = await page.locator("[data-key=bar] .grip").boundingBox(), top = await page.locator("[data-key=preinf]").boundingBox();
+  await page.mouse.move(g.x + 9, g.y + 20);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(g.x + 9, g.y + 20 + (top.y + 5 - g.y - 20) * i / 10);
+  assert.deepEqual(await keys(), ["options", "bar", "preinf"], "the list reorders while dragging");
+  await page.mouse.up();
+  await page.click("#brew-form button[type=submit]");
+  if (await page.$(".sheet .won")) await page.click(".sheet [data-act=close-sheet]");
   await page.click("#fab");
-  assert.deepEqual(await keys(), ["stages", "options", "step-Pour-over", "step-Infusion"], "order remembered");
-  assert.equal(await page.$eval("[data-key=stages]", d => d.open), false, "collapsed section remembered");
-  assert.equal(await page.$eval("[data-key=options]", d => d.open), true);
+  await page.click("label:has(#m-espresso)");
+  assert.deepEqual(await keys(), ["options", "bar", "preinf"], "order remembered");
   await page.click(".sheet [data-act=close-sheet]");
-  await page.click(".preps .card >> nth=0");
-  for (const s of ["Pour-over, valve open (ml)100", "Infusion, valve closed (ml)140", "Infusion time2:30", "Which comes firstPour-over"]) {
-    assert.ok(detail.includes(s), s);
-  }
 
   // an older version was seen last: What's new lists what came after it, once
   await page.evaluate(() => new Promise(res => {

@@ -5,6 +5,8 @@
 export const CHANGELOG = [
   {
     v: "1.6", date: "2026-12-18", items: [
+      "Pouring stages have a **duration**, next to the start time, and more room for the note.",
+      "The separate **Hario Switch** options are gone: use the pouring stages for pour-over and infusion. What you filled in before is kept and still shown on those preparations.",
       "Type times with a colon: on a phone, every time field now has a **:** key while you fill it in. Typing only the digits still works.",
       "Times of ten minutes and longer can be typed as digits too: 1 0 0 0 becomes 10:00."
     ]
