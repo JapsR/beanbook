@@ -1,7 +1,10 @@
 /**
  * Hash-based routing: #coffees, #journal, #badges, #data, #coffee-<id>, #brew-<id>.
+ * #share-<data> is not a page: it opens what someone shared (domain/share.js) on top of the current page.
  */
 import { closeSheet, dismissSheet, sheetChanged } from "../ui/sheet.js";
+import { shareDataIn } from "../domain/share.js";
+import { openReceived } from "../features/share/received-sheet.js";
 import { render } from "./render.js";
 
 let cur = "coffees";
@@ -36,6 +39,12 @@ export const setCurrentRoute = h => {
 export const onHashChange = () => {
   const h = location.hash.slice(1) || "coffees";   // the first history entry has no hash: the coffee list
   if (h === cur) {
+    return;
+  }
+  const shared = shareDataIn(h);
+  if (shared) {
+    history.replaceState(null, "", "#" + cur);   // so a reload does not open it again
+    dismissSheet(() => openReceived(shared, true));
     return;
   }
   if (sheetChanged()) {

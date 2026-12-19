@@ -47,6 +47,19 @@ name, then add the handler to that feature's `*-actions.js`.
   waits for it. Intended changes to old data are listed in `tests/compat/known-changes.mjs`. The steps
   are in the README under "Releasing".
 
+## Sharing
+
+A share link is `<app address>#share-<data>`. `domain/share.js` packs and unpacks the data and holds the lists
+of fields that are sent; a new field stays private until it is added there. `features/share/` has the Share
+sheet, the preview of a received link and the recipe card. `app/router.js` and `app/main.js` recognise the hash,
+take it out of the address and open the preview; nothing is saved until the user chooses to.
+
+- A received preparation is stored in `coffee.recipes` (`normRecipe`), not as a preparation, so it does not count
+  in the journal, averages or badges. "Brew this" starts a new preparation from it.
+- Everything received gets new ids. Custom methods are matched by name, or added under an id that is free.
+- Link data is untrusted: it is limited in size and goes through the same normalisers as stored data.
+- Links people sent must keep opening. `tests/share.test.mjs` opens the links in `tests/compat/share-links.json`.
+
 ## Build
 
 `scripts/build.mjs` has no dependencies:

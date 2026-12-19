@@ -1,0 +1,108 @@
+/* Sharing: the Share sheet, the preview of a shared link, and shared recipes on a coffee. */
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-top .ib {
+  margin-right: -8px;
+}
+
+.share-what {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.share-what b {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.share-what span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.share-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.share-tick small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.share-note {
+  margin-top: 0;
+}
+
+.recipe {
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+}
+
+.recipe > summary {
+  box-shadow: none;
+  background: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.recipe > summary::-webkit-details-marker {
+  display: none;
+}
+
+.recipe > summary > svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform .2s;
+}
+
+.recipe[open] > summary > svg {
+  transform: rotate(180deg);
+}
+
+.recipe-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+
+.recipe-body .kv {
+  border-top: 1px solid var(--line);
+}
+
+.recipe-body .stages {
+  padding: 0;
+  box-shadow: none;
+}
+
+.recipe-notes {
+  overflow-wrap: anywhere;
+}
+
+.sheet-foot .btn:disabled {
+  opacity: .5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe > summary > svg {
+    transition: none;
+  }
+}
+
+@media (min-width:900px) {
+  .hero-top .ib {
+    display: none;
+  }
+}

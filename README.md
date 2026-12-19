@@ -28,13 +28,17 @@ keeps your data on your own device.
   every cup, newest first, and the Data page shows your favourite method and best coffee.
 - **Earn badges.** 23 badges, many with several levels, for exploring origins and methods, brewing
   streaks, early and late cups, fresh roasts, finished bags and more.
+- **Share a coffee or a recipe.** Send a coffee, a preparation, or both, with a link. The shared details are
+  inside the link itself, so nothing is uploaded. The other person sees what is in it first, and shared
+  preparations are kept as recipes to try, apart from their own journal, ratings and badges.
 - **Own your data.** Export everything (coffees, preparations, photos, badges) to one timestamped
   file, and import it on another device. Exports from older versions always keep working.
 
 ## Privacy
 
 Nothing is uploaded. Data is stored in the browser on your device (IndexedDB). There is no
-account, no tracking and nothing shared with other users. Use Export now and then as a backup.
+account and no tracking. Nothing is shared with other users, unless you send someone a share link: it holds only
+what you picked (never price, purchase date or photos), and anyone who has the link can read it. Use Export now and then as a backup.
 
 ## Install on your phone
 
@@ -60,7 +64,7 @@ src/                  application source (see docs/ARCHITECTURE.md)
   core/               small pure helpers: dates, formatting, validation, DOM
   domain/             data schema, record normalisers, brew methods, pick-lists
   data/               state, storage, loading, example data
-  features/           coffees, brews, journal, badges, backup, photos
+  features/           coffees, brews, journal, badges, backup, photos, sharing
   ui/                 icons, sheets, toasts, shared snippets
   styles/             CSS, in the order listed in styles/main.css
 public/               copied into the build as is: service worker, web app manifest, icons
@@ -87,7 +91,9 @@ coffee, preparation, photo, custom method or any field of them is lost or change
 2. If the release adds fields or methods, add them to `tests/compat/seed.json`.
 3. If it changes existing data on purpose, raise `SCHEMA` with a migration (see
    [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) and list the change in `tests/compat/known-changes.mjs`.
-4. `npm test`, then `node scripts/compat-snapshot.mjs` to save this release's snapshot, and commit it.
+4. If it changes share links, add a link made by this release to `tests/compat/share-links.json`. Links people
+   sent must keep opening, so never edit the ones already there.
+5. `npm test`, then `node scripts/compat-snapshot.mjs` to save this release's snapshot, and commit it.
    Never edit an existing `release-*.json`.
 
 One-time setup for a new copy of the repository: **Settings → Pages → Source: GitHub Actions**.

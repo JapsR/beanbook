@@ -66,7 +66,34 @@
    "roaster": "DAK",
    "process": "Natural + Decaf + Cinnamon co-ferment",
    "roast": "light",
-   "createdAt": 1793200000000
+   "createdAt": 1793200000000,
+   "recipes": [
+    {
+     "id": "rshared00001",
+     "method": "switch",
+     "dose": 15,
+     "water": 250,
+     "temp": 93,
+     "time": "3:10",
+     "grind": "22 clicks",
+     "stages": [
+      {
+       "t": "0:00",
+       "g": 45,
+       "note": "Bloom",
+       "dur": "0:30",
+       "valve": "closed"
+      }
+     ],
+     "extra": {},
+     "rating": 4.5,
+     "flavors": [
+      "Blueberry"
+     ],
+     "notes": "From a friend.",
+     "addedAt": 1793300000000
+    }
+   ]
   }
  ],
  "brews": [

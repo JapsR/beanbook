@@ -29,7 +29,9 @@ export function dataPage() {
     <div class="row-btns"><button class="btn primary" type="button" data-act="export">${icon("down", 20)}Export</button>
     <label class="btn file-btn">${icon("up", 20)}Import<input id="import-file" type="file" accept=".json,application/json" aria-label="Import a Beanbook export file"></label></div>
     <div class="status"><span class="dot ${st[0]}"></span><span>${st[1]}</span></div></div>
-  <div class="panel"><h3>Privacy</h3><p>Nothing here is shared with other people or used for statistics. There are no accounts to follow and no public feed.</p></div>
+  <div class="panel"><h3>Add from a link</h3><p>Did someone share a coffee or a preparation with you? Paste the link here to see it and add it.</p>
+    <div class="row-btns"><button class="btn" type="button" data-act="add-from-link">${icon("link", 20)}Add from link</button></div></div>
+  <div class="panel"><h3>Privacy</h3><p>Nothing here is shared with other people unless you send someone a share link yourself. The link holds only what you picked, and anyone who has it can read it. There are no statistics, no accounts to follow and no public feed.</p></div>
   <button class="btn ghost danger block" type="button" data-act="ask-wipe">${icon("trash", 20)}Delete all my data</button>
   <p class="app-version">Beanbook ${esc(APP_VERSION)} · <button class="link" type="button" data-act="whats-new">What's new</button></p></div>`;
 }

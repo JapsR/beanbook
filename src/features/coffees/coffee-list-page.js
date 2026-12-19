@@ -35,7 +35,7 @@ export function coffeeList() {
 export function coffeesPage() {
   const bs = brews(), a = avg(rated(bs));
   const chip = (id, label) => `<button class="chip" type="button" data-act="filter" data-id="${id}" aria-pressed="${ui.filter === id}">${label}</button>`;
-  return `<header class="hero"><h1>Bean<em>book</em></h1>
+  return `<header class="hero"><div class="hero-top"><h1>Bean<em>book</em></h1><button class="ib" type="button" data-act="add-from-link" aria-label="Add from a shared link">${icon("link")}</button></div>
   <div class="strip"><div><b class="num">${coffees().length}</b><span>coffees</span></div><div><b class="num">${bs.length}</b><span>preparations</span></div><div><b class="num">${fmtNum(a, 2)}</b><span>average rating</span></div></div></header>
   <div class="list">
   ${state.demo ? `<div class="banner"><p><b>These are example coffees.</b> They disappear when you add your own.</p><button class="btn small ghost" type="button" data-act="clear-demo">Clear</button></div>` : ""}

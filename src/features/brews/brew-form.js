@@ -24,6 +24,7 @@ import { applyPhoto, photoField, setFormPhotos } from "../photos/photo-field.js"
 import { render } from "../../app/render.js";
 import { go } from "../../app/router.js";
 
+/* copy: start a new preparation from b; "shared" when b is a recipe someone shared. */
 export function brewForm(coffeeId, b, copy) {
   const c = state.coffees[coffeeId];
   if (!c) {
@@ -50,7 +51,7 @@ export function brewForm(coffeeId, b, copy) {
   setFormPhotos(editing ? brewPhotoIds(v) : [], true);
   const r = v.rating || 0;
   openSheet(`${sheetHeader(editing ? "Edit preparation" : "New preparation")}<form id="brew-form" data-id="${editing ? b.id : ""}" data-coffee="${coffeeId}" novalidate><div class="sheet-body">
-  <p class="hint"><b style="color:var(--ink)">${esc(c.name)}</b>${!editing && (b || last) ? " · recipe copied from your last cup" : ""}</p>
+  <p class="hint"><b style="color:var(--ink)">${esc(c.name)}</b>${!editing && (b || last) ? (copy === "shared" ? " · recipe shared with you" : " · recipe copied from your last cup") : ""}</p>
   <div class="f"><span class="lbl">Method</span><div class="opts" id="method-opts">${allMethods().map(m => methodOpt(m, v.method === m.id)).join("")}<button class="opt-add" type="button" data-act="new-method" id="new-method-btn">+ Custom</button></div>
     <div class="adv-body" id="new-method-row" style="padding:0" hidden><div class="add-row"><input id="new-method-name" type="text" maxlength="30" placeholder="e.g. Kalita Wave" aria-label="Name of your brew method" autocomplete="off"><button class="btn small primary" type="button" data-act="add-method">Add</button></div>
     <div class="opts"><label class="opt"><input type="checkbox" id="new-method-pour"><span>This method has pouring stages</span></label><label class="opt"><input type="checkbox" id="new-method-timer" checked><span>Uses the brew timer</span></label></div></div></div>

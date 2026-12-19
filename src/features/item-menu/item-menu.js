@@ -1,6 +1,6 @@
 /**
  * The menu that opens on a long press (or right-click) on a coffee or a preparation in a list.
- * Coffees: duplicate (without preparations) and delete. Preparations: delete.
+ * Coffees: share, duplicate (without preparations) and delete. Preparations: share and delete.
  * Deleting asks for confirmation first, through the same sheets as the delete buttons on the detail pages.
  */
 import { fmtDay } from "../../core/dates.js";
@@ -31,6 +31,7 @@ export function openItemMenu(el) {
       return;
     }
     openSheet(`${sheetHeader(esc(c.name))}<div class="sheet-body"><div class="menu" role="menu">
+      ${menuItem("share-coffee", c.id, "share", "Share")}
       ${menuItem("dup-coffee", c.id, "layers", "Duplicate")}<p class="hint menu-hint">Makes a copy with the same details and photo, without the preparations.</p>
       ${menuItem("ask-del-coffee", c.id, "trash", "Delete", true)}</div></div>`, { pop: true });
   } else {
@@ -44,6 +45,7 @@ export function openItemMenu(el) {
     }
     const c = state.coffees[b.coffeeId];
     openSheet(`${sheetHeader(esc(`${methodById(b.method).name} · ${fmtDay(b.date)}`))}<div class="sheet-body">${c ? `<p class="hint">${esc(c.name)}</p>` : ""}<div class="menu" role="menu">
+      ${menuItem("share-brew", b.id, "share", "Share")}
       ${menuItem("ask-del-brew", b.id, "trash", "Delete", true)}</div></div>`, { pop: true });
   }
 }

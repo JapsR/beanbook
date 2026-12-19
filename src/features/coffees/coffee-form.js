@@ -20,7 +20,10 @@ import { applyPhoto, photoField, setFormPhotos } from "../photos/photo-field.js"
 import { render } from "../../app/render.js";
 import { go } from "../../app/router.js";
 
-export function coffeeForm(c) {
+let formRecipes = [];   // shared recipes to keep with the new coffee being added
+
+export function coffeeForm(c, recipes) {
+  formRecipes = recipes || [];
   c = c || { form: "beans", roast: "", bought: dayOf(localStamp()) };
   setFormPhotos(c.photoId ? [c.photoId] : [], false);
   openSheet(`${sheetHeader(c.id ? "Edit coffee" : "New coffee")}<form id="coffee-form" data-id="${c.id || ""}" novalidate><div class="sheet-body">
@@ -69,7 +72,7 @@ export function saveCoffee(f) {
     toast("Examples cleared. This is your shelf now.");
   }
   const c = normCoffee({
-    ...(old || {}), id: old ? old.id : newId(), name: fd.get("name"), roaster: fd.get("roaster"), origin: fd.get("origin"), form: fd.get("form"), roast: ROASTV[Number(fd.get("roastIdx")) || 0],
+    recipes: formRecipes, ...(old || {}), id: old ? old.id : newId(), name: fd.get("name"), roaster: fd.get("roaster"), origin: fd.get("origin"), form: fd.get("form"), roast: ROASTV[Number(fd.get("roastIdx")) || 0],
     process: readProcess(), region: fd.get("region"), producer: fd.get("producer"), variety: fd.get("variety"), altitude: fd.get("altitude"), roastFor: fd.get("roastFor"), roasterNotes: fd.get("roasterNotes"), roastDate: fd.get("roastDate"), bought: fd.get("bought"), weight: fd.get("weight"), price: fd.get("price"), notes: fd.get("notes")
   });
   applyPhoto(old, c);

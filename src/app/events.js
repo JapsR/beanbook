@@ -20,6 +20,7 @@ import { processChanged } from "../features/coffees/process-field.js";
 import { coffeeList } from "../features/coffees/coffee-list-page.js";
 import { ITEM_MENU_TARGETS, openItemMenu } from "../features/item-menu/item-menu.js";
 import { closeEditor, crop, edDraw, edLayout, editor, openEditor } from "../features/photos/photo-editor.js";
+import { shareChanged } from "../features/share/share-sheet.js";
 import { actions } from "./actions.js";
 import { onHashChange } from "./router.js";
 
@@ -103,6 +104,8 @@ export function bindEvents() {
       $("#adv-wrap").hidden = !t.checked;
     } else if (t.name === "process") {
       processChanged();
+    } else if (t.closest("#share-form")) {
+      shareChanged();
     } else if (t.id === "c-more") {
       $("#c-more-box").hidden = !t.checked;
     } else if (t.id === "photo-file" && t.files[0]) {

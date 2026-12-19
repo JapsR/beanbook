@@ -255,15 +255,15 @@ test("Hario Switch: stage durations, retired options kept, old custom Switch fol
     const r = indexedDB.open("beanbook", 1);
     r.onsuccess = () => {
       const st = r.result.transaction("kv", "readwrite").objectStore("kv"), g = st.get("meta");
-      g.onsuccess = () => { st.put({ ...g.result, seenVersion: "1.2" }, "meta").onsuccess = res; };
+      g.onsuccess = () => { st.put({ ...g.result, seenVersion: "1.3" }, "meta").onsuccess = res; };
     };
   }));
   await page.reload();
   await page.waitForSelector(".news");
   const news = await page.textContent(".news");
+  assert.match(news, /Version 1\.5/);
   assert.match(news, /Version 1\.4/);
-  assert.match(news, /Version 1\.3/);
-  assert.doesNotMatch(news, /Version 1\.2/);
+  assert.doesNotMatch(news, /Version 1\.3/);
   await page.click(".sheet [data-act=close-sheet]");
   await page.reload();
   await page.waitForSelector(".card");

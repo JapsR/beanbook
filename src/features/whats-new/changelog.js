@@ -4,6 +4,14 @@
  */
 export const CHANGELOG = [
   {
+    v: "1.7", date: "2026-12-19", items: [
+      "**Share** a coffee, a preparation, or both, with a link. Use the share button on their page, or hold them in a list. Nothing is uploaded: what you share is inside the link itself.",
+      "You choose whether your rating, tasting notes and own notes go along. Price, purchase date and photos never do.",
+      "Open a link someone sent you to see what is in it before you add it. If it opens in another browser, use **Add from a link** on the Data page.",
+      "Shared preparations become **recipes to try** on the coffee. They don't count in your journal, averages or badges until you brew them."
+    ]
+  },
+  {
     v: "1.6", date: "2026-12-18", items: [
       "A coffee can have more than one **process**, such as Natural + Decaf.",
       "Pouring stages are now a compact table, so you see the whole recipe at once. Tap a stage to edit it.",

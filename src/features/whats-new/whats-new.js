@@ -19,13 +19,17 @@ function showNews(list) {
     <div class="sheet-foot"><button class="btn primary" type="button" data-act="close-sheet">Got it</button></div>`, { pop: true });
 }
 
-/* On start-up, after the first page is drawn. New users start on the current version without a pop-up. */
-export function newsOnStart() {
+/* On start-up, after the first page is drawn. New users start on the current version without a pop-up.
+   later: something else opens now (a share link); keep the news for the next start. */
+export function newsOnStart(later) {
   const seen = state.meta.seenVersion;
   if (seen && cmpVersion(seen, APP_VERSION) >= 0) {
     return;
   }
   const returning = seen || (!state.demo && coffees().length) || state.meta.demoOff || Object.keys(state.meta.badges).length;
+  if (later && returning) {
+    return;
+  }
   state.meta.seenVersion = APP_VERSION;
   saveMeta();
   if (!returning) {

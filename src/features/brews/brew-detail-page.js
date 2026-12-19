@@ -17,7 +17,7 @@ export function brewPage(b) {
   const c = state.coffees[b.coffeeId], m = methodById(b.method), ps = brewPhotoIds(b).map(id => state.photos[id]).filter(Boolean);
   const fact = (k, v) => `<div><span>${k}</span><b class="num">${esc(v)}</b></div>`;
   return `<div class="bar"><button class="ib" type="button" data-act="open" data-id="${c ? "coffee-" + c.id : "journal"}" aria-label="Back">${icon("back")}</button><h2>${esc(c ? c.name : "Preparation")}</h2>
-    ${b.demo ? "" : `<button class="ib" type="button" data-act="edit-brew" data-id="${b.id}" aria-label="Edit preparation">${icon("edit")}</button>`}</div>
+    ${b.demo ? "" : `<button class="ib" type="button" data-act="share-brew" data-id="${b.id}" aria-label="Share preparation">${icon("share")}</button><button class="ib" type="button" data-act="edit-brew" data-id="${b.id}" aria-label="Edit preparation">${icon("edit")}</button>`}</div>
   <div class="card" style="margin-top:4px"><span class="mtile" style="--mc:${m.c}">${esc(m.ab)}</span><span class="body"><span class="t">${esc(m.name)}</span><span class="m">${esc(fmtDay(b.date))} at ${b.date.slice(11, 16)}</span></span></div>
   <div class="big-score"><b class="num">${fmtRate(b.rating)}</b><div>${pips(b.rating)}<div class="sub" style="font-size:13px;margin-top:8px">${b.rating == null ? "Not rated yet" : "out of 5"}</div></div></div>
   <div class="facts">${fact("Coffee", b.dose ? fmtNum(b.dose) + " g" : "–")}${fact(m.out || "Water", b.water ? fmtNum(b.water, 0) + " g" : "–")}${fact("Ratio", ratio(b) || "–")}${fact("Temp", b.temp ? fmtNum(b.temp, 0) + " °C" : "–")}${fact("Time", b.time || "–")}${fact("Grind", b.grind || "–")}</div>
